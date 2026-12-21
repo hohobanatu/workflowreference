@@ -1,6 +1,8 @@
 node_modules/
 candidate-output/
 coverage.log
+coverage-core@1.log
+coverage-core@1.json
 .stryker-tmp/
 reports/
 replay-generated/

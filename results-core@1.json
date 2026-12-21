@@ -1,0 +1,133 @@
+{
+  "version": "core@1",
+  "errata": "errata/core@1.v1.md",
+  "baseCommit": "ef17ec06d5d1a4957506f4b7c8f5ca2c4b32828e",
+  "prior": {
+    "handLabeledCases": 105,
+    "generatedCases": 600,
+    "priorResultsUnchanged": true,
+    "priorResultsSha256": "10fc015907ee8a6a164ce09faa6b9ea2825d3b6d9f23df224e8f11936819f8cc",
+    "priorCorpusUnchanged": true,
+    "changedPriorCases": [],
+    "priorArtifactsUnchanged": true,
+    "changedPriorArtifacts": [],
+    "referenceMismatches": [],
+    "batchMismatches": []
+  },
+  "protocol": {
+    "cases": 13,
+    "matched": 13,
+    "mismatches": [],
+    "results": [
+      {
+        "caseId": "pass-profile-pair-control",
+        "expectedExitCode": 0,
+        "actualExitCode": 0,
+        "expectedVerdict": "pass",
+        "actualVerdict": "pass",
+        "matches": true
+      },
+      {
+        "caseId": "pass-core-profile-control",
+        "expectedExitCode": 0,
+        "actualExitCode": 0,
+        "expectedVerdict": "pass",
+        "actualVerdict": "pass",
+        "matches": true
+      },
+      {
+        "caseId": "invalid-lifecycle-profile",
+        "expectedExitCode": 3,
+        "actualExitCode": 3,
+        "expectedVerdict": "invalid",
+        "actualVerdict": "invalid",
+        "matches": true
+      },
+      {
+        "caseId": "invalid-unknown-scenario-key",
+        "expectedExitCode": 3,
+        "actualExitCode": 3,
+        "expectedVerdict": "invalid",
+        "actualVerdict": "invalid",
+        "matches": true
+      },
+      {
+        "caseId": "invalid-unknown-requirement-key",
+        "expectedExitCode": 3,
+        "actualExitCode": 3,
+        "expectedVerdict": "invalid",
+        "actualVerdict": "invalid",
+        "matches": true
+      },
+      {
+        "caseId": "pass-single-finish-after-stages",
+        "expectedExitCode": 0,
+        "actualExitCode": 0,
+        "expectedVerdict": "pass",
+        "actualVerdict": "pass",
+        "matches": true
+      },
+      {
+        "caseId": "invalid-duplicate-same-result-finish-after-pass",
+        "expectedExitCode": 3,
+        "actualExitCode": 3,
+        "expectedVerdict": "invalid",
+        "actualVerdict": "invalid",
+        "matches": true
+      },
+      {
+        "caseId": "fail-post-finish-observation-valid",
+        "expectedExitCode": 1,
+        "actualExitCode": 1,
+        "expectedVerdict": "fail",
+        "actualVerdict": "fail",
+        "matches": true
+      },
+      {
+        "caseId": "fail-post-finish-observation-fail-result",
+        "expectedExitCode": 1,
+        "actualExitCode": 1,
+        "expectedVerdict": "fail",
+        "actualVerdict": "fail",
+        "matches": true
+      },
+      {
+        "caseId": "pass-other-task-single-finish-control",
+        "expectedExitCode": 0,
+        "actualExitCode": 0,
+        "expectedVerdict": "pass",
+        "actualVerdict": "pass",
+        "matches": true
+      },
+      {
+        "caseId": "invalid-duplicate-same-result-finish-other-task",
+        "expectedExitCode": 3,
+        "actualExitCode": 3,
+        "expectedVerdict": "invalid",
+        "actualVerdict": "invalid",
+        "matches": true
+      },
+      {
+        "caseId": "pass-known-required-stage-core",
+        "expectedExitCode": 0,
+        "actualExitCode": 0,
+        "expectedVerdict": "pass",
+        "actualVerdict": "pass",
+        "matches": true
+      },
+      {
+        "caseId": "invalid-unknown-required-stage-core",
+        "expectedExitCode": 3,
+        "actualExitCode": 3,
+        "expectedVerdict": "invalid",
+        "actualVerdict": "invalid",
+        "matches": true
+      }
+    ]
+  },
+  "corpus": {
+    "handLabeledCases": 118,
+    "generatedCases": 600,
+    "portableArchive": "corpus-core@1.zip"
+  }
+}

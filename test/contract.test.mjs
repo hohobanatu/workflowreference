@@ -6,7 +6,7 @@ import { checkTexts } from '../dist/reference.js';
 import { validateInputs } from '../dist/validation.js';
 import { caseIds, comparableExpected, comparableOutput, matchesExpected, readCase, root } from './helpers.mjs';
 
-test('105 frozen hand-labeled cases match exact verdicts, evidence order, and exit codes', () => {
+test('frozen hand-labeled cases match exact verdicts, evidence order, and exit codes', () => {
   const ids = caseIds();
   assert.ok(ids.length >= 60);
   for (const id of ids) {

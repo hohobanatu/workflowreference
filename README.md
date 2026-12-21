@@ -48,13 +48,14 @@ The implementation is in `src/reference.ts`; validation is in `src/validation.ts
 - Stages not listed by a requirement are optional for that requirement and do not contribute evidence.
 - Evidence contains the latest current-revision observation ids for required stages, sorted by `seq`, including explicit `unknown` and `fail` observations.
 - A sequence gap is valid but incomplete coverage. The gap flag is global and makes requirement/top-level results unknown unless fail takes precedence. An empty trace is valid but incomplete.
-- A second finish for the same task/workspace pair is invalid input. A later change or observation in the scenario pair is a semantic top-level failure. Claims after finish are not violations.
+- A second finish for the same exact task/workspace pair anywhere in the global stream is invalid input with exit 3, including non-selected tasks and duplicate same-result finishes. A later change or observation in the scenario pair is a well-formed event but a semantic top-level failure with exit 1. Claims after finish are not violations.
 - `blocked` and `cancelled` finishes do not pass. Claims never supply evidence or change a verdict.
-- Unknown input fields are ignored; known fields and enums are validated. Error message text is diagnostic only.
+- Unknown required stages are invalid input with exit 3. Scenario and requirement objects reject unknown keys; `profile` is optional and only `core@1` is accepted. Unknown event fields retain their prior behavior. Error message text is diagnostic only.
+- See [the versioned core@1 errata](errata/core@1.v1.md) for the strict boundary and compatibility rules.
 
 ## Frozen corpus
 
-`cases/<case-id>/` contains `scenario.json`, `trace.jsonl`, and `expected.json`. There are 105 hand-authored cases. `expected.json` contains `exitCode` and the required output fields; invalid labels use `"error":"*"` as a wildcard. `cases/README.md` documents how the labels were derived. The reducer never branches on case names.
+`cases/<case-id>/` contains `scenario.json`, `trace.jsonl`, and `expected.json`. The original 105 hand-authored cases are preserved, with 13 additional `core@1` protocol cases indexed by `cases/core-profile-index.json` (118 total). `expected.json` contains `exitCode` and the required output fields; invalid labels use `"error":"*"` as a wildcard. `cases/README.md` documents how the labels were derived. The reducer never branches on case names.
 
 The corpus covers passing, failing, unknown, and invalid inputs; cross-task/workspace reuse; stale observations; same-revision restores; unrelated changes; conflicting and superseded outcomes; claims; optional signatures; duplicate ids; repeated finishes; gaps; cancellation; late changes; empty/malformed inputs; spaces and Romanian Unicode in paths; and `constructor`/`__proto__` keys.
 
@@ -116,8 +117,12 @@ Let `E` be the number of events, `R` the number of requirements, and `K` the tot
 - `source.zip`: source, tests, fixtures, generator, lockfile, license, and documentation.
 - `dist.zip`: compiled ESM `dist/` plus `package.json` for Node's module handling.
 - `evidence.zip`: frozen and generated corpora, mutation/counterexample and Stryker evidence, comparison output, SBOM, coverage summary, and verification records.
-- `results.json`: actual test and corpus summary.
-- `verification.log`: exact verification commands and their output.
+- `results.json`: prior actual test and corpus summary, preserved unchanged.
+- `results-core@1.json`: separate results for the strict-boundary branch, including the 13 new protocol cases.
+- `corpus-core@1.zip`: portable corpus for this branch, including original and protocol cases without rewriting prior archives.
+- `verification-core@1.log`: exact CLI/property/regression commands for this branch.
+- `SHA256SUMS.core@1`: hashes for the separate branch artifacts.
+- `verification.log`: prior exact verification commands and their output, preserved unchanged.
 - `sbom.cyclonedx.json`, `coverage-summary.json`, and `stryker-results.json`: reproducible supply-chain and quality-gate evidence.
 - `SHA256SUMS`: SHA-256 hashes of the delivered archives and reports.
 

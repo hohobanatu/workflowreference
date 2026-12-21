@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { validateInputs } from '../dist/validation.js';
-import { caseIds, matchesExpected, readCase, root } from './helpers.mjs';
+import { caseIds, matchesExpected, readCase } from './helpers.mjs';
 import { faults, runFaulty } from './mutants.mjs';
+
+const outputRoot = mkdtempSync(join(tmpdir(), 'workflow-referee-mutation-'));
 
 function invalidResult(message) {
   return { output: { version: 1, verdict: 'invalid', error: message }, exitCode: 3 };
@@ -33,7 +36,7 @@ export function runMutationAnalysis() {
     caught.sort((left, right) => left.traceLines - right.traceLines || left.caseId.localeCompare(right.caseId));
     return { ...fault, caughtBy: caught.map((entry) => entry.caseId), caught, survivor: caught.length === 0 };
   });
-  const counterexamplesRoot = join(root, 'counterexamples');
+  const counterexamplesRoot = join(outputRoot, 'counterexamples');
   mkdirSync(counterexamplesRoot, { recursive: true });
   for (const result of results) {
     const directory = join(counterexamplesRoot, result.name);
@@ -57,7 +60,7 @@ export function runMutationAnalysis() {
     })),
     survivors: results.filter((result) => result.survivor).map((result) => result.name),
   };
-  writeFileSync(join(root, 'mutation-results.json'), `${JSON.stringify(report, null, 2)}\n`);
+  writeFileSync(join(outputRoot, 'mutation-results.json'), `${JSON.stringify(report, null, 2)}\n`);
   return report;
 }
 
@@ -67,6 +70,6 @@ test('18 deliberately faulty reducers are caught and have reproducible counterex
   assert.deepEqual(report.survivors, []);
   for (const fault of report.faults) {
     assert.ok(fault.caughtBy.length > 0, fault.name);
-    assert.ok(readFileSync(join(root, fault.counterexample, 'actual.json'), 'utf8').length > 0);
+    assert.ok(readFileSync(join(outputRoot, fault.counterexample, 'actual.json'), 'utf8').length > 0);
   }
 });

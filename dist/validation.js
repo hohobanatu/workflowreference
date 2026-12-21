@@ -37,9 +37,17 @@ function validateArtifact(value, label) {
         invalid(`${label} must be a canonical relative POSIX artifact path`);
     return value;
 }
+const SCENARIO_KEYS = new Set(['version', 'task', 'workspace', 'requirements', 'profile']);
+const REQUIREMENT_KEYS = new Set(['id', 'artifact', 'stages']);
 function validateScenario(value) {
     if (!isRecord(value))
         invalid('scenario must be a JSON object');
+    for (const key of Object.keys(value)) {
+        if (!SCENARIO_KEYS.has(key))
+            invalid(`scenario has unknown key ${key}`);
+    }
+    if (value.profile !== undefined && value.profile !== 'core@1')
+        invalid('scenario profile must be core@1');
     if (value.version !== 1)
         invalid('scenario version must be 1');
     if (!isNonEmptyString(value.task))
@@ -53,6 +61,10 @@ function validateScenario(value) {
     const requirements = value.requirements.map((entry, index) => {
         if (!isRecord(entry))
             invalid(`requirement ${index} must be an object`);
+        for (const key of Object.keys(entry)) {
+            if (!REQUIREMENT_KEYS.has(key))
+                invalid(`requirement ${index} has unknown key ${key}`);
+        }
         if (!isNonEmptyString(entry.id))
             invalid(`requirement ${index} id must be a nonempty string`);
         if (ids.has(entry.id))
@@ -69,7 +81,13 @@ function validateScenario(value) {
             invalid(`requirement ${index} has duplicate stages`);
         return { id: entry.id, artifact, stages: [...stages] };
     });
-    return { version: 1, task: value.task, workspace: value.workspace, requirements };
+    return {
+        version: 1,
+        task: value.task,
+        workspace: value.workspace,
+        requirements,
+        ...(value.profile === undefined ? {} : { profile: 'core@1' }),
+    };
 }
 function validateEvent(value, label) {
     if (!isRecord(value))
