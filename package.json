@@ -1,0 +1,22 @@
+{
+  "name": "workflow-referee",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent adversarial fixtures and a portable evidence-contract reference reducer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "generate": "node dist/generator.js",
+    "compare": "node dist/compare.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

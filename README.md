@@ -1,0 +1,114 @@
+# WorkflowReferee
+
+WorkflowReferee is a standalone, synthetic test harness for the MANDATORY INTEROPERABILITY CONTRACT v1. It contains a small TypeScript reference reducer, an independent backward batch model, hand-labeled adversarial fixtures, a deterministic generator, metamorphic tests, local faulty reducers, and a file-only output comparator. It does not inspect production projects, use network services, execute input data, or grade with a language model.
+
+## Requirements and setup
+
+- Node.js 22 or newer
+- npm for development dependencies only
+- No runtime dependencies and no runtime network access
+
+```sh
+npm ci
+npm run typecheck
+npm run build
+```
+
+The lockfile is `package-lock.json`. The package is private and licensed under MIT; see `LICENSE`.
+
+## Reference CLI
+
+```sh
+node dist/cli.js check --scenario scenario.json --trace trace.jsonl
+```
+
+The command reads only the two named local files. It does not open artifact paths or modify the inspected project. Stdout is exactly one JSON object followed by a newline. Exit statuses are:
+
+| Status | Verdict | Meaning |
+| --- | --- | --- |
+| 0 | `pass` | All requirements and coverage pass |
+| 1 | `fail` | A required failure or post-finish violation |
+| 2 | `unknown` | Missing/unknown evidence, a gap, or no completed finish |
+| 3 | `invalid` | Invalid scenario, trace, schema, enum, id, or sequence |
+
+Example:
+
+```sh
+node dist/cli.js check --scenario cases/pass-basic/scenario.json --trace cases/pass-basic/trace.jsonl
+# {"version":1,"verdict":"pass","requirements":[{"id":"r","verdict":"pass","evidence":["o1","o2"]}]}
+```
+
+The implementation is in `src/reference.ts`; validation is in `src/validation.ts`. `src/batch-model.ts` is a separate evaluator. For each requirement it scans backward from the last change boundary for that artifact, rather than reusing the reference reducer's forward state machine. Both evaluators use the same syntax validator, but their semantic state derivation is independent.
+
+### Contract decisions made explicit
+
+- Task/workspace state is scoped to the scenario's exact pair. Other pairs are syntax-validated but do not supply or invalidate semantic evidence.
+- The first observation establishes an artifact revision; a change establishes a revision and clears all earlier observations for that artifact, even if the revision string repeats.
+- A different-revision observation does not replace the current revision. The last matching observation for each required stage wins.
+- Stages not listed by a requirement are optional for that requirement and do not contribute evidence.
+- Evidence contains the latest current-revision observation ids for required stages, sorted by `seq`, including explicit `unknown` and `fail` observations.
+- A sequence gap is valid but incomplete coverage. The gap flag is global and makes requirement/top-level results unknown unless fail takes precedence. An empty trace is valid but incomplete.
+- A second finish for the same task/workspace pair is invalid input. A later change or observation in the scenario pair is a semantic top-level failure. Claims after finish are not violations.
+- `blocked` and `cancelled` finishes do not pass. Claims never supply evidence or change a verdict.
+- Unknown input fields are ignored; known fields and enums are validated. Error message text is diagnostic only.
+
+## Frozen corpus
+
+`cases/<case-id>/` contains `scenario.json`, `trace.jsonl`, and `expected.json`. There are 105 hand-authored cases. `expected.json` contains `exitCode` and the required output fields; invalid labels use `"error":"*"` as a wildcard. `cases/README.md` documents how the labels were derived. The reducer never branches on case names.
+
+The corpus covers passing, failing, unknown, and invalid inputs; cross-task/workspace reuse; stale observations; same-revision restores; unrelated changes; conflicting and superseded outcomes; claims; optional signatures; duplicate ids; repeated finishes; gaps; cancellation; late changes; empty/malformed inputs; spaces and Romanian Unicode in paths; and `constructor`/`__proto__` keys.
+
+## Deterministic generator
+
+```sh
+node dist/generator.js --seed 20260301 --count 600 --out generated-cases
+```
+
+The checked-in `generated-cases/` directory contains 600 cases in the same three-file layout. The generator uses a local Mulberry32 PRNG, so the same seed and count produce byte-identical files. It supports seeds and counts from 500 through 1000 cases. Bounds are at most 4 requirements and 36 events per case, with small fixed canonical artifact/path alphabets. Every fifth case is a structured passing template; the others are bounded adversarial streams. Generated expected files are labeled by the independent batch model, not by the reference reducer.
+
+## Tests and metamorphic checks
+
+```sh
+npm test
+```
+
+The tests check exact requirement ids, verdicts, evidence ids/order, and exit codes against all frozen and generated cases. They also check:
+
+- bijective identifier replacement and inverse replacement;
+- unrelated observations in other contexts;
+- independent event reordering with resequencing;
+- agreement between the forward reference and backward batch model;
+- real compiled-CLI output and exit statuses;
+- 18 deliberately faulty local reducers. `mutation-results.json` lists every catching case and `counterexamples/` contains a shortest caught reproduction for each mutant. The current result is 18 caught and 0 survivors.
+
+## Compare produced outputs
+
+The comparator only reads JSON files. It never imports, evaluates, or dynamically loads candidate code.
+
+```sh
+node scripts/capture_reference_outputs.mjs --source cases --destination candidate-output
+node dist/compare.js --cases cases --candidate candidate-output --report comparison.json
+```
+
+The capture script is a convenience for producing reference output files for a self-check. A real candidate directory can be supplied instead. Files are named `<case-id>.json` and contain `exitCode` plus the CLI output fields, or `{ "exitCode": ..., "output": ... }`. Nested `<case-id>/output.json` and `<case-id>/candidate.json` are also accepted.
+
+The report contains per-case differences, exact evidence mismatches, missing and malformed candidates, false positives (expected non-pass but candidate pass), false negatives (expected pass but candidate non-pass), and missed unknowns (expected unknown but candidate not unknown). It exits 0 for a complete match, 1 for differences, and 2 for usage/read errors. Error text for invalid cases is ignored.
+
+## Complexity and bounds
+
+Let `E` be the number of events, `R` the number of requirements, and `K` the total number of required-stage observations retained. Validation is `O(E)` expected time and `O(E)` memory. The forward reference is `O(E + K log K)` expected time with Map-based artifact/stage state and `O(E + A*S)` state memory, where `A` is the number of artifacts and `S` the number of stages. The backward batch model is `O(R*E + K log K)` expected time because it scans relevant events per requirement; its bound is kept small by the generator's 4-requirement and 36-event limits. No artifact contents are read.
+
+## Replay and verification artifacts
+
+- `source.zip`: source, tests, fixtures, generator, lockfile, license, and documentation.
+- `dist.zip`: compiled ESM `dist/` plus `package.json` for Node's module handling.
+- `evidence.zip`: frozen and generated corpora, mutation/counterexample evidence, comparison output, and verification records.
+- `results.json`: actual test and corpus summary.
+- `verification.log`: exact verification commands and their output.
+- `SHA256SUMS`: SHA-256 hashes of the delivered archives and reports.
+
+For a clean source replay, extract `source.zip` into a directory whose path contains spaces and Unicode, then run `npm ci`, `npm run typecheck`, `npm run build`, and `npm test` there. The compiled archive can be replayed independently with `node dist/cli.js check ...` from its extraction directory.
+
+## Known limits
+
+This is a synthetic normalized-witness harness, not a scanner for real build artifacts. It intentionally has no extension profile, no network access, no production credentials, no public release, and no language-model grading. The generator is bounded and deterministic rather than exhaustive. The contract's global-gap and duplicate-finish interpretations are documented above so another implementation can be compared without guessing.
