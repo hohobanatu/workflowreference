@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "b.txt",
+      "stages": [
+        "launch",
+        "install",
+        "static"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "b.txt",
+      "stages": [
+        "tests"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "dir with spaces/fișier final.txt",
+      "stages": [
+        "install",
+        "static",
+        "launch"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "b.txt",
+      "stages": [
+        "install",
+        "smoke",
+        "static"
+      ]
+    }
+  ]
+}

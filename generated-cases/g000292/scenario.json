@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "smoke",
+        "install",
+        "tests",
+        "static"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "a.txt",
+      "stages": [
+        "launch",
+        "install",
+        "smoke"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "a.txt",
+      "stages": [
+        "static"
+      ]
+    }
+  ]
+}

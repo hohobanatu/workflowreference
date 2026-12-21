@@ -1,0 +1,10 @@
+{"seq":1,"id":"p6","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"install","result":"pass"}
+{"seq":2,"id":"p3","task":"other","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"b","stage":"install","result":"pass"}
+{"seq":3,"id":"p9","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"launch","result":"pass"}
+{"seq":4,"id":"p2","task":"other","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"b","stage":"static","result":"pass"}
+{"seq":5,"id":"p8","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"signature","result":"pass"}
+{"seq":6,"id":"p1","task":"other","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"b","stage":"export","result":"pass"}
+{"seq":7,"id":"p7","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"export","result":"pass"}
+{"seq":8,"id":"p4","task":"other","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"b","stage":"signature","result":"pass"}
+{"seq":9,"id":"p5","task":"other","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"b","stage":"tests","result":"pass"}
+{"seq":10,"id":"passing-finish","task":"other","workspace":"constructor","type":"finish","result":"completed"}

@@ -1,0 +1,5 @@
+{"seq":1,"id":"c1","task":"t","workspace":"w","type":"change","artifact":"out.zip","revision":"b"}
+{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
+{"seq":3,"id":"o3","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"b","stage":"static","result":"fail"}
+{"seq":4,"id":"o4","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"b","stage":"export","result":"pass"}
+{"seq":5,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}

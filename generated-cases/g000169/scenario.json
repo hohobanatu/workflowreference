@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "dir with spaces/fișier final.txt",
+      "stages": [
+        "static",
+        "signature",
+        "tests"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "static",
+        "smoke",
+        "launch",
+        "export"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "out.zip",
+      "stages": [
+        "tests",
+        "launch",
+        "smoke",
+        "install"
+      ]
+    }
+  ]
+}

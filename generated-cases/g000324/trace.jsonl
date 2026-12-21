@@ -1,0 +1,2 @@
+{"seq":2,"id":"e1","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"b","stage":"signature","result":"fail"}
+{"seq":3,"id":"e2","task":"__proto__","workspace":"w","type":"claim","artifact":"b.txt","revision":"A","stage":"static","result":"pass"}

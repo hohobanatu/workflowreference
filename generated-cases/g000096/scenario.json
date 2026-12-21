@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "signature",
+        "static",
+        "smoke"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "out.zip",
+      "stages": [
+        "signature"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "smoke",
+        "tests"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "b.txt",
+      "stages": [
+        "export"
+      ]
+    }
+  ]
+}

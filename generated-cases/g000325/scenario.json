@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "b.txt",
+      "stages": [
+        "tests",
+        "launch"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "a.txt",
+      "stages": [
+        "static",
+        "signature",
+        "launch",
+        "tests"
+      ]
+    }
+  ]
+}

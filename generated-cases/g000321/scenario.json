@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "launch",
+        "install",
+        "tests"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "a.txt",
+      "stages": [
+        "install"
+      ]
+    }
+  ]
+}

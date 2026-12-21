@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "static",
+        "install",
+        "tests"
+      ]
+    }
+  ]
+}

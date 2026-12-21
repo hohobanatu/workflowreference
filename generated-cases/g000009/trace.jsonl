@@ -1,0 +1,2 @@
+{"seq":1,"id":"e1","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"a","stage":"tests","result":"fail"}
+{"seq":2,"id":"e2","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"a","stage":"static","result":"fail"}

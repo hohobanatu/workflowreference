@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "out.zip",
+      "stages": [
+        "static",
+        "tests",
+        "smoke"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "install",
+        "static",
+        "tests",
+        "signature"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "a.txt",
+      "stages": [
+        "export",
+        "launch",
+        "signature"
+      ]
+    }
+  ]
+}

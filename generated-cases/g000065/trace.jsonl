@@ -1,0 +1,2 @@
+{"seq":2,"id":"e1","task":"__proto__","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"install","result":"fail"}
+{"seq":4,"id":"e2","task":"t","workspace":"other","type":"change","artifact":"a.txt","revision":"b"}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "a.txt",
+      "stages": [
+        "signature",
+        "smoke",
+        "tests"
+      ]
+    }
+  ]
+}

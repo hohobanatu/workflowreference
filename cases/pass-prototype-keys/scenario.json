@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "static"
+      ]
+    }
+  ]
+}

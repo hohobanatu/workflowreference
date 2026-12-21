@@ -1,0 +1,14 @@
+{
+  "exitCode": 1,
+  "version": 1,
+  "verdict": "fail",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "verdict": "unknown",
+      "evidence": [
+        "e4"
+      ]
+    }
+  ]
+}

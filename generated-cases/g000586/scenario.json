@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "export",
+        "static",
+        "install"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "a.txt",
+      "stages": [
+        "signature"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "a.txt",
+      "stages": [
+        "tests"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "install",
+        "export",
+        "signature",
+        "launch"
+      ]
+    }
+  ]
+}

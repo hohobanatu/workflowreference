@@ -1,0 +1,2 @@
+{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"Rev A/ß __proto__","stage":"static","result":"pass"}
+{"seq":2,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}

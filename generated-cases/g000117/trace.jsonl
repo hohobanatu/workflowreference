@@ -1,0 +1,4 @@
+{"seq":1,"id":"e1","task":"t","workspace":"constructor","type":"change","artifact":"a.txt","revision":"A"}
+{"seq":2,"id":"e2","task":"t","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"b","stage":"static","result":"unknown"}
+{"seq":3,"id":"e3","task":"t","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"rev with space","stage":"launch","result":"fail"}
+{"seq":4,"id":"e4","task":"t","workspace":"constructor","type":"claim","artifact":"constructor/__proto__","revision":"a","stage":"signature","result":"pass"}

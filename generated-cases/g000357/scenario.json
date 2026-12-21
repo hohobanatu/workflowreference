@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "dir with spaces/fișier final.txt",
+      "stages": [
+        "export",
+        "launch",
+        "smoke",
+        "signature"
+      ]
+    }
+  ]
+}

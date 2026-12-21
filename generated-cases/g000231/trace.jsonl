@@ -1,0 +1,9 @@
+{"seq":1,"id":"p7","task":"other","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"a","stage":"install","result":"pass"}
+{"seq":2,"id":"p2","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"A","stage":"export","result":"pass"}
+{"seq":3,"id":"p3","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"A","stage":"tests","result":"pass"}
+{"seq":4,"id":"p1","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"A","stage":"signature","result":"pass"}
+{"seq":5,"id":"p8","task":"other","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"a","stage":"tests","result":"pass"}
+{"seq":6,"id":"p5","task":"other","workspace":"constructor","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"b","stage":"smoke","result":"pass"}
+{"seq":7,"id":"p6","task":"other","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"a","stage":"static","result":"pass"}
+{"seq":8,"id":"p4","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"A","stage":"smoke","result":"pass"}
+{"seq":9,"id":"passing-finish","task":"other","workspace":"constructor","type":"finish","result":"completed"}

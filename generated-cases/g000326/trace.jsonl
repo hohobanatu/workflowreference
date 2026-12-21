@@ -1,0 +1,4 @@
+{"seq":1,"id":"p3","task":"__proto__","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"export","result":"pass"}
+{"seq":2,"id":"p2","task":"__proto__","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"tests","result":"pass"}
+{"seq":3,"id":"p1","task":"__proto__","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"launch","result":"pass"}
+{"seq":4,"id":"passing-finish","task":"__proto__","workspace":"constructor","type":"finish","result":"completed"}

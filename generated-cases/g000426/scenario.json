@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "static",
+        "smoke"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "b.txt",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "b.txt",
+      "stages": [
+        "install",
+        "static",
+        "signature"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "a.txt",
+      "stages": [
+        "export"
+      ]
+    }
+  ]
+}

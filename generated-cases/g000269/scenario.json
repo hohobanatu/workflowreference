@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "b.txt",
+      "stages": [
+        "static",
+        "smoke",
+        "signature"
+      ]
+    }
+  ]
+}

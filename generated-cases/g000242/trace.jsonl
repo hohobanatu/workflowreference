@@ -1,0 +1,2 @@
+{"seq":2,"id":"e1","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"A","stage":"export","result":"unknown"}
+{"seq":3,"id":"e2","task":"other","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"tests","result":"fail"}

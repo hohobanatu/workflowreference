@@ -1,0 +1,2 @@
+{"seq":1,"id":"e1","task":"t","workspace":"other","type":"change","artifact":"dir with spaces/fișier final.txt","revision":"A"}
+{"seq":2,"id":"e2","task":"t","workspace":"other","type":"observe","artifact":"b.txt","revision":"A","stage":"tests","result":"fail"}

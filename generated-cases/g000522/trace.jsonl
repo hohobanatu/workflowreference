@@ -1,0 +1,6 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"constructor","type":"finish","result":"completed"}
+{"seq":3,"id":"e2","task":"t","workspace":"constructor","type":"finish","result":"blocked"}
+{"seq":4,"id":"e3","task":"__proto__","workspace":"constructor","type":"change","artifact":"constructor/__proto__","revision":"a"}
+{"seq":6,"id":"e4","task":"__proto__","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"a","stage":"static","result":"unknown"}
+{"seq":7,"id":"e5","task":"other","workspace":"other","type":"finish","result":"blocked"}
+{"seq":8,"id":"e6","task":"__proto__","workspace":"constructor","type":"claim","artifact":"a.txt","revision":"a","stage":"launch","result":"unknown"}

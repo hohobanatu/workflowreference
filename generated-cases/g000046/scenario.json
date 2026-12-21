@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "tests",
+        "signature"
+      ]
+    }
+  ]
+}

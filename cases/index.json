@@ -1,0 +1,527 @@
+[
+  {
+    "caseId": "pass-basic",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-single-stage",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-optional-signature",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-unrelated-artifact",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-other-contexts-ignored",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-evidence-sequence-order",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-last-observation-wins",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-unknown-superseded",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-claims-ignored",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-change-established",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-spaces-unicode",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-prototype-keys",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-blank-lines",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-opaque-revision",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-multiple-requirements",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-same-revision-restore",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-claim-after-finish",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "pass-late-other-context-observe",
+    "exitCode": 0,
+    "verdict": "pass"
+  },
+  {
+    "caseId": "fail-required-stage",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-latest-observation",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-after-revision-change",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-same-revision-change",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-post-finish-observe",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-post-finish-unrelated-change",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-post-finish-unrelated-observe",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-one-of-multiple",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-blocked-with-failed-requirement",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-late-change-clears",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-current-after-stale-pass",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-explicit-fail-after-unknown",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "fail-claim-cannot-override",
+    "exitCode": 1,
+    "verdict": "fail"
+  },
+  {
+    "caseId": "unknown-missing-static",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-missing-export",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-explicit-unknown",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-latest-unknown",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-no-finish",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-finish-blocked",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-finish-cancelled",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-gap-middle",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-gap-missing-prefix",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-gap-other-context",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-empty-trace",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-only-claims",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-premature-success-claim",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-stale-observation",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-different-revision-after-current",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-change-clears-all",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-optional-stage-not-fill",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-case-sensitive-revision",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-cross-workspace-evidence",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-claim-fail-with-missing",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-cancelled-missing",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-claim-after-finish-no-proof",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-empty-trace-blank-lines",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-other-task-finish-only",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "unknown-missing-ninth-artifact",
+    "exitCode": 2,
+    "verdict": "unknown"
+  },
+  {
+    "caseId": "invalid-malformed-json",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-requirements",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-duplicate-requirement-id",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-duplicate-event-id",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-reversed-sequence",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-duplicate-sequence",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-zero-sequence",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-unsafe-sequence",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-unknown-event-type",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-unknown-observe-stage",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-unknown-observe-result",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-unknown-finish-result",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-absolute-artifact",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-parent-artifact",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-dot-artifact",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-backslash-artifact",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-artifact",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-revision",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-task",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-workspace",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-requirement-id",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-stages",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-duplicate-stages",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-unknown-scenario-stage",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-repeat-finish",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-repeat-finish-other-context",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-malformed-scenario",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-event-null",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-event-array",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-missing-seq",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-missing-id",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-missing-type",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-control-artifact",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-drive-artifact",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-path-component",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-trailing-slash",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-version",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-requirements-not-array",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-trace-scalar",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-missing-artifact-observe",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-missing-revision-change",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-missing-stage-claim",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-event-id",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-empty-event-task",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-nonobject-scenario",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-stage-nonstring",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-seq-float",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-artifact-parent-middle",
+    "exitCode": 3,
+    "verdict": "invalid"
+  },
+  {
+    "caseId": "invalid-artifact-control-delete",
+    "exitCode": 3,
+    "verdict": "invalid"
+  }
+]

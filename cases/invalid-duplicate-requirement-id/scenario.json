@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r",
+      "artifact": "a.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r",
+      "artifact": "b.zip",
+      "stages": [
+        "static"
+      ]
+    }
+  ]
+}

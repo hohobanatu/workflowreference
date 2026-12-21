@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "b.txt",
+      "stages": [
+        "smoke",
+        "launch",
+        "export",
+        "static"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "tests",
+        "static",
+        "smoke",
+        "install"
+      ]
+    }
+  ]
+}

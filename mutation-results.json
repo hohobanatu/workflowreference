@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "mutantCount": 18,
+  "faults": [
+    {
+      "name": "first-observation-wins",
+      "description": "Keep the first observation for a stage instead of the last.",
+      "caughtBy": [
+        "fail-explicit-fail-after-unknown",
+        "fail-latest-observation",
+        "fail-post-finish-observe",
+        "pass-last-observation-wins",
+        "pass-unknown-superseded",
+        "unknown-latest-unknown"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/first-observation-wins"
+    },
+    {
+      "name": "change-keeps-evidence",
+      "description": "A change updates the revision without clearing old evidence.",
+      "caughtBy": [
+        "fail-late-change-clears",
+        "unknown-change-clears-all"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/change-keeps-evidence"
+    },
+    {
+      "name": "change-ignored",
+      "description": "Ignore change events completely.",
+      "caughtBy": [
+        "fail-late-change-clears",
+        "unknown-case-sensitive-revision",
+        "unknown-change-clears-all",
+        "unknown-stale-observation",
+        "fail-current-after-stale-pass",
+        "fail-after-revision-change"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/change-ignored"
+    },
+    {
+      "name": "all-revisions-count",
+      "description": "Count observations from non-current revisions.",
+      "caughtBy": [
+        "unknown-different-revision-after-current",
+        "unknown-case-sensitive-revision",
+        "unknown-stale-observation"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/all-revisions-count"
+    },
+    {
+      "name": "claims-count",
+      "description": "Treat actor claims as observations.",
+      "caughtBy": [
+        "unknown-claim-after-finish-no-proof",
+        "unknown-premature-success-claim",
+        "unknown-claim-fail-with-missing",
+        "unknown-only-claims",
+        "fail-claim-cannot-override",
+        "pass-claim-after-finish",
+        "pass-claims-ignored"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/claims-count"
+    },
+    {
+      "name": "missing-finish-passes",
+      "description": "Do not require a finish event.",
+      "caughtBy": [
+        "unknown-no-finish"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/missing-finish-passes"
+    },
+    {
+      "name": "blocked-finishes-pass",
+      "description": "Treat blocked and cancelled finishes as completed.",
+      "caughtBy": [
+        "unknown-cancelled-missing",
+        "unknown-finish-blocked",
+        "unknown-finish-cancelled"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/blocked-finishes-pass"
+    },
+    {
+      "name": "gap-ignored",
+      "description": "Ignore sequence gaps.",
+      "caughtBy": [
+        "unknown-gap-middle",
+        "unknown-gap-missing-prefix",
+        "unknown-gap-other-context"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/gap-ignored"
+    },
+    {
+      "name": "missing-passes",
+      "description": "Treat missing required observations as passing.",
+      "caughtBy": [
+        "unknown-other-task-finish-only",
+        "unknown-claim-after-finish-no-proof",
+        "unknown-missing-export",
+        "unknown-missing-static",
+        "unknown-premature-success-claim",
+        "unknown-claim-fail-with-missing",
+        "unknown-cross-workspace-evidence",
+        "unknown-different-revision-after-current",
+        "unknown-only-claims",
+        "unknown-optional-stage-not-fill",
+        "fail-late-change-clears",
+        "unknown-case-sensitive-revision",
+        "unknown-change-clears-all",
+        "unknown-stale-observation",
+        "unknown-missing-ninth-artifact"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/missing-passes"
+    },
+    {
+      "name": "explicit-unknown-passes",
+      "description": "Treat explicit unknown observations as passing.",
+      "caughtBy": [
+        "unknown-explicit-unknown",
+        "unknown-latest-unknown"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/explicit-unknown-passes"
+    },
+    {
+      "name": "fail-ignored",
+      "description": "Do not propagate failed required stages.",
+      "caughtBy": [
+        "fail-blocked-with-failed-requirement",
+        "fail-one-of-multiple",
+        "fail-required-stage",
+        "fail-claim-cannot-override",
+        "fail-explicit-fail-after-unknown",
+        "fail-latest-observation",
+        "fail-post-finish-observe",
+        "fail-current-after-stale-pass",
+        "fail-after-revision-change",
+        "fail-same-revision-change"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/fail-ignored"
+    },
+    {
+      "name": "post-finish-ignored",
+      "description": "Ignore post-finish changes and observations.",
+      "caughtBy": [
+        "fail-post-finish-unrelated-change",
+        "fail-post-finish-unrelated-observe",
+        "fail-late-change-clears"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/post-finish-ignored"
+    },
+    {
+      "name": "other-contexts-count",
+      "description": "Evaluate events from other tasks and workspaces.",
+      "caughtBy": [
+        "unknown-cross-workspace-evidence",
+        "pass-late-other-context-observe",
+        "pass-other-contexts-ignored",
+        "unknown-gap-other-context"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/other-contexts-count"
+    },
+    {
+      "name": "evidence-stage-order",
+      "description": "Order evidence by stage rather than sequence.",
+      "caughtBy": [
+        "pass-evidence-sequence-order",
+        "fail-post-finish-observe"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/evidence-stage-order"
+    },
+    {
+      "name": "evidence-reverse-sequence",
+      "description": "Reverse evidence sequence order.",
+      "caughtBy": [
+        "unknown-no-finish",
+        "fail-blocked-with-failed-requirement",
+        "fail-required-stage",
+        "pass-basic",
+        "pass-blank-lines",
+        "pass-evidence-sequence-order",
+        "unknown-explicit-unknown",
+        "unknown-finish-blocked",
+        "unknown-finish-cancelled",
+        "unknown-gap-middle",
+        "unknown-gap-missing-prefix",
+        "fail-claim-cannot-override",
+        "fail-explicit-fail-after-unknown",
+        "fail-latest-observation",
+        "fail-post-finish-observe",
+        "pass-change-established",
+        "pass-claim-after-finish",
+        "pass-last-observation-wins",
+        "pass-late-other-context-observe",
+        "pass-multiple-requirements",
+        "pass-unknown-superseded",
+        "unknown-gap-other-context",
+        "unknown-latest-unknown",
+        "fail-current-after-stale-pass",
+        "pass-claims-ignored",
+        "fail-after-revision-change",
+        "fail-same-revision-change",
+        "pass-same-revision-restore"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/evidence-reverse-sequence"
+    },
+    {
+      "name": "requirements-reversed",
+      "description": "Reverse scenario requirement order.",
+      "caughtBy": [
+        "fail-one-of-multiple",
+        "pass-multiple-requirements",
+        "unknown-missing-ninth-artifact"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/requirements-reversed"
+    },
+    {
+      "name": "top-unknown-precedence",
+      "description": "Let unknown override a top-level failure.",
+      "caughtBy": [
+        "fail-blocked-with-failed-requirement",
+        "fail-late-change-clears"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/top-unknown-precedence"
+    },
+    {
+      "name": "finish-claims-violation",
+      "description": "Treat claims after finish as post-finish violations.",
+      "caughtBy": [
+        "unknown-claim-after-finish-no-proof",
+        "pass-claim-after-finish"
+      ],
+      "survivor": false,
+      "caught": true,
+      "counterexample": "counterexamples/finish-claims-violation"
+    }
+  ],
+  "survivors": []
+}

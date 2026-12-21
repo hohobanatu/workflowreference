@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "contract": "MANDATORY INTEROPERABILITY CONTRACT v1",
+  "handLabeled": {
+    "cases": 105,
+    "outcomes": {
+      "pass": 18,
+      "fail": 13,
+      "unknown": 25,
+      "invalid": 49
+    },
+    "referenceMismatches": [],
+    "batchMismatches": []
+  },
+  "generated": {
+    "cases": 600,
+    "outcomes": {
+      "pass": 120,
+      "fail": 374,
+      "unknown": 106,
+      "invalid": 0
+    },
+    "referenceMismatches": [],
+    "batchMismatches": []
+  },
+  "generator": {
+    "seed": 20260301,
+    "count": 600,
+    "algorithm": "mulberry32",
+    "bounds": {
+      "minCases": 500,
+      "maxCases": 1000,
+      "maxRequirements": 4,
+      "maxEvents": 36,
+      "maxArtifactComponents": 3
+    }
+  },
+  "mutation": {
+    "mutantCount": 18,
+    "caught": 18,
+    "survivors": []
+  },
+  "comparisons": {
+    "hand": {
+      "total": 105,
+      "matches": 105,
+      "differences": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "missedUnknowns": 0,
+      "evidenceMismatches": 0,
+      "missingCandidates": 0,
+      "invalidCandidates": 0
+    },
+    "generated": {
+      "total": 600,
+      "matches": 600,
+      "differences": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "missedUnknowns": 0,
+      "evidenceMismatches": 0,
+      "missingCandidates": 0,
+      "invalidCandidates": 0
+    }
+  },
+  "verification": {
+    "version": 1,
+    "failures": 0,
+    "commands": [
+      {
+        "command": "unzip -q /workspace/github__hohobanatu__workflowreference/source.zip -d /tmp/workflow referee curată",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm ci --no-audit --no-fund",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm run typecheck",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm run build",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm test",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "node dist/generator.js --seed 20260301 --count 600 --out /tmp/workflow referee curată/replay-generated",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "diff -qr generated-cases /tmp/workflow referee curată/replay-generated",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/pass-basic/scenario.json --trace /tmp/workflow referee curată/cases/pass-basic/trace.jsonl",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/fail-required-stage/scenario.json --trace /tmp/workflow referee curată/cases/fail-required-stage/trace.jsonl",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/unknown-missing-static/scenario.json --trace /tmp/workflow referee curată/cases/unknown-missing-static/trace.jsonl",
+        "expectedExit": 2,
+        "actualExit": 2,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/invalid-malformed-json/scenario.json --trace /tmp/workflow referee curată/cases/invalid-malformed-json/trace.jsonl",
+        "expectedExit": 3,
+        "actualExit": 3,
+        "passed": true
+      },
+      {
+        "command": "unzip -q /workspace/github__hohobanatu__workflowreference/dist.zip -d /tmp/workflow referee dist ă",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/pass-basic/scenario.json --trace /tmp/workflow referee curată/cases/pass-basic/trace.jsonl",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/fail-required-stage/scenario.json --trace /tmp/workflow referee curată/cases/fail-required-stage/trace.jsonl",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/unknown-missing-static/scenario.json --trace /tmp/workflow referee curată/cases/unknown-missing-static/trace.jsonl",
+        "expectedExit": 2,
+        "actualExit": 2,
+        "passed": true
+      },
+      {
+        "command": "node dist/cli.js check --scenario /tmp/workflow referee curată/cases/invalid-malformed-json/scenario.json --trace /tmp/workflow referee curată/cases/invalid-malformed-json/trace.jsonl",
+        "expectedExit": 3,
+        "actualExit": 3,
+        "passed": true
+      }
+    ]
+  }
+}

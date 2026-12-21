@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "a.txt",
+      "stages": [
+        "smoke",
+        "static"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{"seq":1,"id":"e1","task":"t","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"rev with space","stage":"launch","result":"pass"}
+{"seq":2,"id":"e2","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"b","stage":"signature","result":"fail"}
+{"seq":3,"id":"e3","task":"t","workspace":"constructor","type":"finish","result":"completed"}

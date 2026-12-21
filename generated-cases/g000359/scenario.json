@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "signature",
+        "launch",
+        "install",
+        "static"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "a.txt",
+      "stages": [
+        "launch",
+        "tests"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "b.txt",
+      "stages": [
+        "smoke",
+        "export",
+        "launch",
+        "install"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "exitCode": 0,
+  "version": 1,
+  "verdict": "pass",
+  "requirements": [
+    {
+      "id": "r0",
+      "verdict": "pass",
+      "evidence": [
+        "p1",
+        "p7"
+      ]
+    },
+    {
+      "id": "r1",
+      "verdict": "pass",
+      "evidence": [
+        "p3",
+        "p6",
+        "p5",
+        "p4"
+      ]
+    },
+    {
+      "id": "r2",
+      "verdict": "pass",
+      "evidence": [
+        "p1",
+        "p10",
+        "p8",
+        "p7"
+      ]
+    }
+  ]
+}

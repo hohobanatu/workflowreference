@@ -1,0 +1,7 @@
+{"seq":1,"id":"p2","task":"t","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"signature","result":"pass"}
+{"seq":2,"id":"p6","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"A","stage":"signature","result":"pass"}
+{"seq":3,"id":"p4","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"A","stage":"export","result":"pass"}
+{"seq":4,"id":"p3","task":"t","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"A","stage":"tests","result":"pass"}
+{"seq":5,"id":"p5","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"A","stage":"smoke","result":"pass"}
+{"seq":6,"id":"p1","task":"t","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"export","result":"pass"}
+{"seq":7,"id":"passing-finish","task":"t","workspace":"constructor","type":"finish","result":"completed"}

@@ -1,0 +1,7 @@
+{"seq":1,"id":"p1","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"export","result":"pass"}
+{"seq":2,"id":"p3","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"install","result":"pass"}
+{"seq":3,"id":"p4","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"launch","result":"pass"}
+{"seq":4,"id":"p5","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"export","result":"pass"}
+{"seq":5,"id":"p2","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"signature","result":"pass"}
+{"seq":6,"id":"p6","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"smoke","result":"pass"}
+{"seq":7,"id":"passing-finish","task":"t","workspace":"constructor","type":"finish","result":"completed"}

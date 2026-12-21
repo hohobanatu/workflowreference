@@ -1,0 +1,9 @@
+{"seq":1,"id":"p7","task":"other","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"smoke","result":"pass"}
+{"seq":2,"id":"p1","task":"other","workspace":"other","type":"observe","artifact":"b.txt","revision":"b","stage":"signature","result":"pass"}
+{"seq":3,"id":"p8","task":"other","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"export","result":"pass"}
+{"seq":4,"id":"p6","task":"other","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"signature","result":"pass"}
+{"seq":5,"id":"p4","task":"other","workspace":"other","type":"observe","artifact":"nested/ρ.txt","revision":"A","stage":"signature","result":"pass"}
+{"seq":6,"id":"p2","task":"other","workspace":"other","type":"observe","artifact":"b.txt","revision":"b","stage":"smoke","result":"pass"}
+{"seq":7,"id":"p5","task":"other","workspace":"other","type":"observe","artifact":"nested/ρ.txt","revision":"A","stage":"smoke","result":"pass"}
+{"seq":8,"id":"p3","task":"other","workspace":"other","type":"observe","artifact":"b.txt","revision":"b","stage":"static","result":"pass"}
+{"seq":9,"id":"passing-finish","task":"other","workspace":"other","type":"finish","result":"completed"}

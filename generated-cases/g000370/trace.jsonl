@@ -1,0 +1,2 @@
+{"seq":1,"id":"e1","task":"other","workspace":"w","type":"claim","artifact":"a.txt","revision":"a","stage":"install","result":"fail"}
+{"seq":2,"id":"e2","task":"t","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"__proto__","stage":"install","result":"fail"}

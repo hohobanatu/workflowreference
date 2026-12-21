@@ -1,0 +1,2 @@
+{"seq":1,"id":"f1","task":"other","workspace":"w","type":"finish","result":"completed"}
+{"seq":2,"id":"f2","task":"other","workspace":"w","type":"finish","result":"blocked"}

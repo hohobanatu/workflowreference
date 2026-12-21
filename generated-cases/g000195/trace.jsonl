@@ -1,0 +1,5 @@
+{"seq":1,"id":"e1","task":"t","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"a","stage":"signature","result":"pass"}
+{"seq":2,"id":"e2","task":"t","workspace":"other","type":"finish","result":"blocked"}
+{"seq":3,"id":"e3","task":"t","workspace":"other","type":"claim","artifact":"constructor/__proto__","revision":"A","stage":"launch","result":"fail"}
+{"seq":4,"id":"e4","task":"t","workspace":"other","type":"change","artifact":"nested/ρ.txt","revision":"A"}
+{"seq":5,"id":"e5","task":"t","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"a","stage":"signature","result":"fail"}

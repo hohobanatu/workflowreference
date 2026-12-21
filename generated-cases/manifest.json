@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "seed": 20260301,
+  "count": 600,
+  "algorithm": "mulberry32",
+  "bounds": {
+    "minCases": 500,
+    "maxCases": 1000,
+    "maxRequirements": 4,
+    "maxEvents": 36,
+    "maxArtifactComponents": 3
+  }
+}

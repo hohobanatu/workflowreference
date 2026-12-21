@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "static"
+      ]
+    }
+  ]
+}

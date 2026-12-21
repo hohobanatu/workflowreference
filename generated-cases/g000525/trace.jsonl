@@ -1,0 +1,6 @@
+{"seq":1,"id":"e1","task":"other","workspace":"other","type":"change","artifact":"dir with spaces/fișier final.txt","revision":"__proto__"}
+{"seq":2,"id":"e2","task":"other","workspace":"other","type":"change","artifact":"constructor/__proto__","revision":"A"}
+{"seq":3,"id":"e3","task":"other","workspace":"other","type":"change","artifact":"out.zip","revision":"b"}
+{"seq":4,"id":"e4","task":"other","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"__proto__","stage":"export","result":"fail"}
+{"seq":5,"id":"e5","task":"other","workspace":"other","type":"observe","artifact":"constructor/__proto__","revision":"A","stage":"launch","result":"pass"}
+{"seq":6,"id":"e6","task":"other","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"a","stage":"launch","result":"fail"}

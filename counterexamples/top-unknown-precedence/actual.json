@@ -1,0 +1,17 @@
+{
+  "output": {
+    "version": 1,
+    "verdict": "unknown",
+    "requirements": [
+      {
+        "id": "r",
+        "verdict": "fail",
+        "evidence": [
+          "o1",
+          "o2"
+        ]
+      }
+    ]
+  },
+  "exitCode": 2
+}
