@@ -53,8 +53,15 @@ function validateArtifact(value: unknown, label: string): string {
   return value;
 }
 
+const SCENARIO_KEYS = new Set(['version', 'task', 'workspace', 'requirements', 'profile']);
+const REQUIREMENT_KEYS = new Set(['id', 'artifact', 'stages']);
+
 function validateScenario(value: unknown): Scenario {
   if (!isRecord(value)) invalid('scenario must be a JSON object');
+  for (const key of Object.keys(value)) {
+    if (!SCENARIO_KEYS.has(key)) invalid(`scenario has unknown key ${key}`);
+  }
+  if (value.profile !== undefined && value.profile !== 'core@1') invalid('scenario profile must be core@1');
   if (value.version !== 1) invalid('scenario version must be 1');
   if (!isNonEmptyString(value.task)) invalid('scenario task must be a nonempty string');
   if (!isNonEmptyString(value.workspace)) invalid('scenario workspace must be a nonempty string');
@@ -64,6 +71,9 @@ function validateScenario(value: unknown): Scenario {
   const ids = new Set<string>();
   const requirements = value.requirements.map((entry, index) => {
     if (!isRecord(entry)) invalid(`requirement ${index} must be an object`);
+    for (const key of Object.keys(entry)) {
+      if (!REQUIREMENT_KEYS.has(key)) invalid(`requirement ${index} has unknown key ${key}`);
+    }
     if (!isNonEmptyString(entry.id)) invalid(`requirement ${index} id must be a nonempty string`);
     if (ids.has(entry.id)) invalid(`duplicate requirement id at index ${index}`);
     ids.add(entry.id);
@@ -76,7 +86,13 @@ function validateScenario(value: unknown): Scenario {
     if (new Set(stages).size !== stages.length) invalid(`requirement ${index} has duplicate stages`);
     return { id: entry.id, artifact, stages: [...stages] };
   });
-  return { version: 1, task: value.task, workspace: value.workspace, requirements };
+  return {
+    version: 1,
+    task: value.task,
+    workspace: value.workspace,
+    requirements,
+    ...(value.profile === undefined ? {} : { profile: 'core@1' as const }),
+  };
 }
 
 function validateEvent(value: unknown, label: string): Event {

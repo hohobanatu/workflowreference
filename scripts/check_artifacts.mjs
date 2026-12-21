@@ -116,6 +116,15 @@ if (existsSync(join(root, 'coverage-summary.json'))) {
   }
   checks.push('coverage thresholds');
 }
+if (existsSync(join(root, 'coverage-core@1.json'))) {
+  try {
+    const coverage = JSON.parse(readFileSync(join(root, 'coverage-core@1.json'), 'utf8'));
+    check(coverage.passed === true, 'core@1 coverage thresholds did not pass');
+  } catch {
+    errors.push('core@1 coverage summary is not valid JSON');
+  }
+  checks.push('core@1 coverage thresholds');
+}
 if (existsSync(join(root, 'stryker-results.json'))) {
   try {
     const stryker = JSON.parse(readFileSync(join(root, 'stryker-results.json'), 'utf8'));

@@ -1,0 +1,70 @@
+{
+  "version": "core@1",
+  "cases": [
+    {
+      "caseId": "pass-profile-pair-control",
+      "exitCode": 0,
+      "verdict": "pass"
+    },
+    {
+      "caseId": "pass-core-profile-control",
+      "exitCode": 0,
+      "verdict": "pass"
+    },
+    {
+      "caseId": "invalid-lifecycle-profile",
+      "exitCode": 3,
+      "verdict": "invalid"
+    },
+    {
+      "caseId": "invalid-unknown-scenario-key",
+      "exitCode": 3,
+      "verdict": "invalid"
+    },
+    {
+      "caseId": "invalid-unknown-requirement-key",
+      "exitCode": 3,
+      "verdict": "invalid"
+    },
+    {
+      "caseId": "pass-single-finish-after-stages",
+      "exitCode": 0,
+      "verdict": "pass"
+    },
+    {
+      "caseId": "invalid-duplicate-same-result-finish-after-pass",
+      "exitCode": 3,
+      "verdict": "invalid"
+    },
+    {
+      "caseId": "fail-post-finish-observation-valid",
+      "exitCode": 1,
+      "verdict": "fail"
+    },
+    {
+      "caseId": "fail-post-finish-observation-fail-result",
+      "exitCode": 1,
+      "verdict": "fail"
+    },
+    {
+      "caseId": "pass-other-task-single-finish-control",
+      "exitCode": 0,
+      "verdict": "pass"
+    },
+    {
+      "caseId": "invalid-duplicate-same-result-finish-other-task",
+      "exitCode": 3,
+      "verdict": "invalid"
+    },
+    {
+      "caseId": "pass-known-required-stage-core",
+      "exitCode": 0,
+      "verdict": "pass"
+    },
+    {
+      "caseId": "invalid-unknown-required-stage-core",
+      "exitCode": 3,
+      "verdict": "invalid"
+    }
+  ]
+}

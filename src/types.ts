@@ -16,6 +16,7 @@ export interface Scenario {
   task: string;
   workspace: string;
   requirements: Requirement[];
+  profile?: 'core@1';
 }
 
 export interface EventBase {

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r",
+      "artifact": "out.zip",
+      "stages": [
+        "static",
+        "export"
+      ]
+    }
+  ],
+  "profile": "lifecycle"
+}

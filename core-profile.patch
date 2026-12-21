@@ -1,0 +1,1829 @@
+diff --git a/.gitignore b/.gitignore
+index 5055be2..c13cdac 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,6 +1,8 @@
+ node_modules/
+ candidate-output/
+ coverage.log
++coverage-core@1.log
++coverage-core@1.json
+ .stryker-tmp/
+ reports/
+ replay-generated/
+diff --git a/README.md b/README.md
+index 3e6db69..94c7a45 100644
+--- a/README.md
++++ b/README.md
+@@ -48,13 +48,14 @@ The implementation is in `src/reference.ts`; validation is in `src/validation.ts
+ - Stages not listed by a requirement are optional for that requirement and do not contribute evidence.
+ - Evidence contains the latest current-revision observation ids for required stages, sorted by `seq`, including explicit `unknown` and `fail` observations.
+ - A sequence gap is valid but incomplete coverage. The gap flag is global and makes requirement/top-level results unknown unless fail takes precedence. An empty trace is valid but incomplete.
+-- A second finish for the same task/workspace pair is invalid input. A later change or observation in the scenario pair is a semantic top-level failure. Claims after finish are not violations.
++- A second finish for the same exact task/workspace pair anywhere in the global stream is invalid input with exit 3, including non-selected tasks and duplicate same-result finishes. A later change or observation in the scenario pair is a well-formed event but a semantic top-level failure with exit 1. Claims after finish are not violations.
+ - `blocked` and `cancelled` finishes do not pass. Claims never supply evidence or change a verdict.
+-- Unknown input fields are ignored; known fields and enums are validated. Error message text is diagnostic only.
++- Unknown required stages are invalid input with exit 3. Scenario and requirement objects reject unknown keys; `profile` is optional and only `core@1` is accepted. Unknown event fields retain their prior behavior. Error message text is diagnostic only.
++- See [the versioned core@1 errata](errata/core@1.v1.md) for the strict boundary and compatibility rules.
+ 
+ ## Frozen corpus
+ 
+-`cases/<case-id>/` contains `scenario.json`, `trace.jsonl`, and `expected.json`. There are 105 hand-authored cases. `expected.json` contains `exitCode` and the required output fields; invalid labels use `"error":"*"` as a wildcard. `cases/README.md` documents how the labels were derived. The reducer never branches on case names.
++`cases/<case-id>/` contains `scenario.json`, `trace.jsonl`, and `expected.json`. The original 105 hand-authored cases are preserved, with 13 additional `core@1` protocol cases indexed by `cases/core-profile-index.json` (118 total). `expected.json` contains `exitCode` and the required output fields; invalid labels use `"error":"*"` as a wildcard. `cases/README.md` documents how the labels were derived. The reducer never branches on case names.
+ 
+ The corpus covers passing, failing, unknown, and invalid inputs; cross-task/workspace reuse; stale observations; same-revision restores; unrelated changes; conflicting and superseded outcomes; claims; optional signatures; duplicate ids; repeated finishes; gaps; cancellation; late changes; empty/malformed inputs; spaces and Romanian Unicode in paths; and `constructor`/`__proto__` keys.
+ 
+@@ -116,8 +117,12 @@ Let `E` be the number of events, `R` the number of requirements, and `K` the tot
+ - `source.zip`: source, tests, fixtures, generator, lockfile, license, and documentation.
+ - `dist.zip`: compiled ESM `dist/` plus `package.json` for Node's module handling.
+ - `evidence.zip`: frozen and generated corpora, mutation/counterexample and Stryker evidence, comparison output, SBOM, coverage summary, and verification records.
+-- `results.json`: actual test and corpus summary.
+-- `verification.log`: exact verification commands and their output.
++- `results.json`: prior actual test and corpus summary, preserved unchanged.
++- `results-core@1.json`: separate results for the strict-boundary branch, including the 13 new protocol cases.
++- `corpus-core@1.zip`: portable corpus for this branch, including original and protocol cases without rewriting prior archives.
++- `verification-core@1.log`: exact CLI/property/regression commands for this branch.
++- `SHA256SUMS.core@1`: hashes for the separate branch artifacts.
++- `verification.log`: prior exact verification commands and their output, preserved unchanged.
+ - `sbom.cyclonedx.json`, `coverage-summary.json`, and `stryker-results.json`: reproducible supply-chain and quality-gate evidence.
+ - `SHA256SUMS`: SHA-256 hashes of the delivered archives and reports.
+ 
+diff --git a/cases/README.md b/cases/README.md
+index cc80b90..14d4580 100644
+--- a/cases/README.md
++++ b/cases/README.md
+@@ -1,6 +1,6 @@
+ # Hand-labeled corpus
+ 
+-These 105 cases were authored before the reference reducer. Each directory contains `scenario.json`, `trace.jsonl`, and `expected.json`; `index.json` is only a convenience index. The expected files are labels, not output from the reducer.
++The original 105 cases were authored before the reference reducer and are preserved unchanged. Thirteen `core@1` protocol cases are indexed separately in `core-profile-index.json`, for 118 cases total. Each directory contains `scenario.json`, `trace.jsonl`, and `expected.json`; `index.json` and `core-profile-index.json` are convenience indexes. The expected files are labels, not output from the reducer. See `errata/core@1.v1.md` for the strict profile boundary.
+ 
+ The labels were derived by applying the contract directly to each event stream:
+ 
+diff --git a/cases/core-profile-index.json b/cases/core-profile-index.json
+new file mode 100644
+index 0000000..7ab6e4a
+--- /dev/null
++++ b/cases/core-profile-index.json
+@@ -0,0 +1,70 @@
++{
++  "version": "core@1",
++  "cases": [
++    {
++      "caseId": "pass-profile-pair-control",
++      "exitCode": 0,
++      "verdict": "pass"
++    },
++    {
++      "caseId": "pass-core-profile-control",
++      "exitCode": 0,
++      "verdict": "pass"
++    },
++    {
++      "caseId": "invalid-lifecycle-profile",
++      "exitCode": 3,
++      "verdict": "invalid"
++    },
++    {
++      "caseId": "invalid-unknown-scenario-key",
++      "exitCode": 3,
++      "verdict": "invalid"
++    },
++    {
++      "caseId": "invalid-unknown-requirement-key",
++      "exitCode": 3,
++      "verdict": "invalid"
++    },
++    {
++      "caseId": "pass-single-finish-after-stages",
++      "exitCode": 0,
++      "verdict": "pass"
++    },
++    {
++      "caseId": "invalid-duplicate-same-result-finish-after-pass",
++      "exitCode": 3,
++      "verdict": "invalid"
++    },
++    {
++      "caseId": "fail-post-finish-observation-valid",
++      "exitCode": 1,
++      "verdict": "fail"
++    },
++    {
++      "caseId": "fail-post-finish-observation-fail-result",
++      "exitCode": 1,
++      "verdict": "fail"
++    },
++    {
++      "caseId": "pass-other-task-single-finish-control",
++      "exitCode": 0,
++      "verdict": "pass"
++    },
++    {
++      "caseId": "invalid-duplicate-same-result-finish-other-task",
++      "exitCode": 3,
++      "verdict": "invalid"
++    },
++    {
++      "caseId": "pass-known-required-stage-core",
++      "exitCode": 0,
++      "verdict": "pass"
++    },
++    {
++      "caseId": "invalid-unknown-required-stage-core",
++      "exitCode": 3,
++      "verdict": "invalid"
++    }
++  ]
++}
+diff --git a/cases/fail-post-finish-observation-fail-result/expected.json b/cases/fail-post-finish-observation-fail-result/expected.json
+new file mode 100644
+index 0000000..e9e4e6e
+--- /dev/null
++++ b/cases/fail-post-finish-observation-fail-result/expected.json
+@@ -0,0 +1,15 @@
++{
++  "exitCode": 1,
++  "version": 1,
++  "verdict": "fail",
++  "requirements": [
++    {
++      "id": "r",
++      "verdict": "fail",
++      "evidence": [
++        "o2",
++        "o3"
++      ]
++    }
++  ]
++}
+diff --git a/cases/fail-post-finish-observation-fail-result/scenario.json b/cases/fail-post-finish-observation-fail-result/scenario.json
+new file mode 100644
+index 0000000..0274f4c
+--- /dev/null
++++ b/cases/fail-post-finish-observation-fail-result/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ]
++}
+diff --git a/cases/fail-post-finish-observation-fail-result/trace.jsonl b/cases/fail-post-finish-observation-fail-result/trace.jsonl
+new file mode 100644
+index 0000000..9da4d00
+--- /dev/null
++++ b/cases/fail-post-finish-observation-fail-result/trace.jsonl
+@@ -0,0 +1,4 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
++{"seq":4,"id":"o3","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"fail"}
+diff --git a/cases/fail-post-finish-observation-valid/expected.json b/cases/fail-post-finish-observation-valid/expected.json
+new file mode 100644
+index 0000000..325f2a9
+--- /dev/null
++++ b/cases/fail-post-finish-observation-valid/expected.json
+@@ -0,0 +1,15 @@
++{
++  "exitCode": 1,
++  "version": 1,
++  "verdict": "fail",
++  "requirements": [
++    {
++      "id": "r",
++      "verdict": "pass",
++      "evidence": [
++        "o2",
++        "o3"
++      ]
++    }
++  ]
++}
+diff --git a/cases/fail-post-finish-observation-valid/scenario.json b/cases/fail-post-finish-observation-valid/scenario.json
+new file mode 100644
+index 0000000..0274f4c
+--- /dev/null
++++ b/cases/fail-post-finish-observation-valid/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ]
++}
+diff --git a/cases/fail-post-finish-observation-valid/trace.jsonl b/cases/fail-post-finish-observation-valid/trace.jsonl
+new file mode 100644
+index 0000000..d27fff7
+--- /dev/null
++++ b/cases/fail-post-finish-observation-valid/trace.jsonl
+@@ -0,0 +1,4 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
++{"seq":4,"id":"o3","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
+diff --git a/cases/invalid-duplicate-same-result-finish-after-pass/expected.json b/cases/invalid-duplicate-same-result-finish-after-pass/expected.json
+new file mode 100644
+index 0000000..569aa46
+--- /dev/null
++++ b/cases/invalid-duplicate-same-result-finish-after-pass/expected.json
+@@ -0,0 +1,6 @@
++{
++  "exitCode": 3,
++  "version": 1,
++  "verdict": "invalid",
++  "error": "*"
++}
+diff --git a/cases/invalid-duplicate-same-result-finish-after-pass/scenario.json b/cases/invalid-duplicate-same-result-finish-after-pass/scenario.json
+new file mode 100644
+index 0000000..0274f4c
+--- /dev/null
++++ b/cases/invalid-duplicate-same-result-finish-after-pass/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ]
++}
+diff --git a/cases/invalid-duplicate-same-result-finish-after-pass/trace.jsonl b/cases/invalid-duplicate-same-result-finish-after-pass/trace.jsonl
+new file mode 100644
+index 0000000..f9f6ec2
+--- /dev/null
++++ b/cases/invalid-duplicate-same-result-finish-after-pass/trace.jsonl
+@@ -0,0 +1,4 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
++{"seq":4,"id":"f2","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/invalid-duplicate-same-result-finish-other-task/expected.json b/cases/invalid-duplicate-same-result-finish-other-task/expected.json
+new file mode 100644
+index 0000000..569aa46
+--- /dev/null
++++ b/cases/invalid-duplicate-same-result-finish-other-task/expected.json
+@@ -0,0 +1,6 @@
++{
++  "exitCode": 3,
++  "version": 1,
++  "verdict": "invalid",
++  "error": "*"
++}
+diff --git a/cases/invalid-duplicate-same-result-finish-other-task/scenario.json b/cases/invalid-duplicate-same-result-finish-other-task/scenario.json
+new file mode 100644
+index 0000000..0274f4c
+--- /dev/null
++++ b/cases/invalid-duplicate-same-result-finish-other-task/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ]
++}
+diff --git a/cases/invalid-duplicate-same-result-finish-other-task/trace.jsonl b/cases/invalid-duplicate-same-result-finish-other-task/trace.jsonl
+new file mode 100644
+index 0000000..319473c
+--- /dev/null
++++ b/cases/invalid-duplicate-same-result-finish-other-task/trace.jsonl
+@@ -0,0 +1,5 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"selected-finish","task":"t","workspace":"w","type":"finish","result":"completed"}
++{"seq":4,"id":"other-finish-1","task":"other","workspace":"w","type":"finish","result":"completed"}
++{"seq":5,"id":"other-finish-2","task":"other","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/invalid-lifecycle-profile/expected.json b/cases/invalid-lifecycle-profile/expected.json
+new file mode 100644
+index 0000000..569aa46
+--- /dev/null
++++ b/cases/invalid-lifecycle-profile/expected.json
+@@ -0,0 +1,6 @@
++{
++  "exitCode": 3,
++  "version": 1,
++  "verdict": "invalid",
++  "error": "*"
++}
+diff --git a/cases/invalid-lifecycle-profile/scenario.json b/cases/invalid-lifecycle-profile/scenario.json
+new file mode 100644
+index 0000000..c972766
+--- /dev/null
++++ b/cases/invalid-lifecycle-profile/scenario.json
+@@ -0,0 +1,16 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ],
++  "profile": "lifecycle"
++}
+diff --git a/cases/invalid-lifecycle-profile/trace.jsonl b/cases/invalid-lifecycle-profile/trace.jsonl
+new file mode 100644
+index 0000000..9d45807
+--- /dev/null
++++ b/cases/invalid-lifecycle-profile/trace.jsonl
+@@ -0,0 +1,3 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/invalid-unknown-required-stage-core/expected.json b/cases/invalid-unknown-required-stage-core/expected.json
+new file mode 100644
+index 0000000..569aa46
+--- /dev/null
++++ b/cases/invalid-unknown-required-stage-core/expected.json
+@@ -0,0 +1,6 @@
++{
++  "exitCode": 3,
++  "version": 1,
++  "verdict": "invalid",
++  "error": "*"
++}
+diff --git a/cases/invalid-unknown-required-stage-core/scenario.json b/cases/invalid-unknown-required-stage-core/scenario.json
+new file mode 100644
+index 0000000..4c3bbcc
+--- /dev/null
++++ b/cases/invalid-unknown-required-stage-core/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "lifecycle"
++      ]
++    }
++  ],
++  "profile": "core@1"
++}
+diff --git a/cases/invalid-unknown-required-stage-core/trace.jsonl b/cases/invalid-unknown-required-stage-core/trace.jsonl
+new file mode 100644
+index 0000000..e69de29
+diff --git a/cases/invalid-unknown-requirement-key/expected.json b/cases/invalid-unknown-requirement-key/expected.json
+new file mode 100644
+index 0000000..569aa46
+--- /dev/null
++++ b/cases/invalid-unknown-requirement-key/expected.json
+@@ -0,0 +1,6 @@
++{
++  "exitCode": 3,
++  "version": 1,
++  "verdict": "invalid",
++  "error": "*"
++}
+diff --git a/cases/invalid-unknown-requirement-key/scenario.json b/cases/invalid-unknown-requirement-key/scenario.json
+new file mode 100644
+index 0000000..9b06f25
+--- /dev/null
++++ b/cases/invalid-unknown-requirement-key/scenario.json
+@@ -0,0 +1,16 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ],
++      "unexpected": true
++    }
++  ]
++}
+diff --git a/cases/invalid-unknown-requirement-key/trace.jsonl b/cases/invalid-unknown-requirement-key/trace.jsonl
+new file mode 100644
+index 0000000..9d45807
+--- /dev/null
++++ b/cases/invalid-unknown-requirement-key/trace.jsonl
+@@ -0,0 +1,3 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/invalid-unknown-scenario-key/expected.json b/cases/invalid-unknown-scenario-key/expected.json
+new file mode 100644
+index 0000000..569aa46
+--- /dev/null
++++ b/cases/invalid-unknown-scenario-key/expected.json
+@@ -0,0 +1,6 @@
++{
++  "exitCode": 3,
++  "version": 1,
++  "verdict": "invalid",
++  "error": "*"
++}
+diff --git a/cases/invalid-unknown-scenario-key/scenario.json b/cases/invalid-unknown-scenario-key/scenario.json
+new file mode 100644
+index 0000000..3247ed3
+--- /dev/null
++++ b/cases/invalid-unknown-scenario-key/scenario.json
+@@ -0,0 +1,16 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ],
++  "unexpected": true
++}
+diff --git a/cases/invalid-unknown-scenario-key/trace.jsonl b/cases/invalid-unknown-scenario-key/trace.jsonl
+new file mode 100644
+index 0000000..9d45807
+--- /dev/null
++++ b/cases/invalid-unknown-scenario-key/trace.jsonl
+@@ -0,0 +1,3 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/pass-core-profile-control/expected.json b/cases/pass-core-profile-control/expected.json
+new file mode 100644
+index 0000000..c75be45
+--- /dev/null
++++ b/cases/pass-core-profile-control/expected.json
+@@ -0,0 +1,15 @@
++{
++  "exitCode": 0,
++  "version": 1,
++  "verdict": "pass",
++  "requirements": [
++    {
++      "id": "r",
++      "verdict": "pass",
++      "evidence": [
++        "o1",
++        "o2"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-core-profile-control/scenario.json b/cases/pass-core-profile-control/scenario.json
+new file mode 100644
+index 0000000..b7cbe59
+--- /dev/null
++++ b/cases/pass-core-profile-control/scenario.json
+@@ -0,0 +1,16 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ],
++  "profile": "core@1"
++}
+diff --git a/cases/pass-core-profile-control/trace.jsonl b/cases/pass-core-profile-control/trace.jsonl
+new file mode 100644
+index 0000000..9d45807
+--- /dev/null
++++ b/cases/pass-core-profile-control/trace.jsonl
+@@ -0,0 +1,3 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/pass-known-required-stage-core/expected.json b/cases/pass-known-required-stage-core/expected.json
+new file mode 100644
+index 0000000..04d7a9e
+--- /dev/null
++++ b/cases/pass-known-required-stage-core/expected.json
+@@ -0,0 +1,14 @@
++{
++  "exitCode": 0,
++  "version": 1,
++  "verdict": "pass",
++  "requirements": [
++    {
++      "id": "r",
++      "verdict": "pass",
++      "evidence": [
++        "o1"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-known-required-stage-core/scenario.json b/cases/pass-known-required-stage-core/scenario.json
+new file mode 100644
+index 0000000..00cf48d
+--- /dev/null
++++ b/cases/pass-known-required-stage-core/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static"
++      ]
++    }
++  ],
++  "profile": "core@1"
++}
+diff --git a/cases/pass-known-required-stage-core/trace.jsonl b/cases/pass-known-required-stage-core/trace.jsonl
+new file mode 100644
+index 0000000..2a6612c
+--- /dev/null
++++ b/cases/pass-known-required-stage-core/trace.jsonl
+@@ -0,0 +1,2 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/pass-other-task-single-finish-control/expected.json b/cases/pass-other-task-single-finish-control/expected.json
+new file mode 100644
+index 0000000..c75be45
+--- /dev/null
++++ b/cases/pass-other-task-single-finish-control/expected.json
+@@ -0,0 +1,15 @@
++{
++  "exitCode": 0,
++  "version": 1,
++  "verdict": "pass",
++  "requirements": [
++    {
++      "id": "r",
++      "verdict": "pass",
++      "evidence": [
++        "o1",
++        "o2"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-other-task-single-finish-control/scenario.json b/cases/pass-other-task-single-finish-control/scenario.json
+new file mode 100644
+index 0000000..0274f4c
+--- /dev/null
++++ b/cases/pass-other-task-single-finish-control/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-other-task-single-finish-control/trace.jsonl b/cases/pass-other-task-single-finish-control/trace.jsonl
+new file mode 100644
+index 0000000..992be87
+--- /dev/null
++++ b/cases/pass-other-task-single-finish-control/trace.jsonl
+@@ -0,0 +1,4 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"selected-finish","task":"t","workspace":"w","type":"finish","result":"completed"}
++{"seq":4,"id":"other-finish","task":"other","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/pass-profile-pair-control/expected.json b/cases/pass-profile-pair-control/expected.json
+new file mode 100644
+index 0000000..c75be45
+--- /dev/null
++++ b/cases/pass-profile-pair-control/expected.json
+@@ -0,0 +1,15 @@
++{
++  "exitCode": 0,
++  "version": 1,
++  "verdict": "pass",
++  "requirements": [
++    {
++      "id": "r",
++      "verdict": "pass",
++      "evidence": [
++        "o1",
++        "o2"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-profile-pair-control/scenario.json b/cases/pass-profile-pair-control/scenario.json
+new file mode 100644
+index 0000000..0274f4c
+--- /dev/null
++++ b/cases/pass-profile-pair-control/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-profile-pair-control/trace.jsonl b/cases/pass-profile-pair-control/trace.jsonl
+new file mode 100644
+index 0000000..9d45807
+--- /dev/null
++++ b/cases/pass-profile-pair-control/trace.jsonl
+@@ -0,0 +1,3 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/cases/pass-single-finish-after-stages/expected.json b/cases/pass-single-finish-after-stages/expected.json
+new file mode 100644
+index 0000000..c75be45
+--- /dev/null
++++ b/cases/pass-single-finish-after-stages/expected.json
+@@ -0,0 +1,15 @@
++{
++  "exitCode": 0,
++  "version": 1,
++  "verdict": "pass",
++  "requirements": [
++    {
++      "id": "r",
++      "verdict": "pass",
++      "evidence": [
++        "o1",
++        "o2"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-single-finish-after-stages/scenario.json b/cases/pass-single-finish-after-stages/scenario.json
+new file mode 100644
+index 0000000..0274f4c
+--- /dev/null
++++ b/cases/pass-single-finish-after-stages/scenario.json
+@@ -0,0 +1,15 @@
++{
++  "version": 1,
++  "task": "t",
++  "workspace": "w",
++  "requirements": [
++    {
++      "id": "r",
++      "artifact": "out.zip",
++      "stages": [
++        "static",
++        "export"
++      ]
++    }
++  ]
++}
+diff --git a/cases/pass-single-finish-after-stages/trace.jsonl b/cases/pass-single-finish-after-stages/trace.jsonl
+new file mode 100644
+index 0000000..9d45807
+--- /dev/null
++++ b/cases/pass-single-finish-after-stages/trace.jsonl
+@@ -0,0 +1,3 @@
++{"seq":1,"id":"o1","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
++{"seq":2,"id":"o2","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"pass"}
++{"seq":3,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}
+diff --git a/dist/types.d.ts b/dist/types.d.ts
+index 83f874e..29fea22 100644
+--- a/dist/types.d.ts
++++ b/dist/types.d.ts
+@@ -14,6 +14,7 @@ export interface Scenario {
+     task: string;
+     workspace: string;
+     requirements: Requirement[];
++    profile?: 'core@1';
+ }
+ export interface EventBase {
+     seq: number;
+diff --git a/dist/validation.js b/dist/validation.js
+index 2ed1784..b861a5a 100644
+--- a/dist/validation.js
++++ b/dist/validation.js
+@@ -37,9 +37,17 @@ function validateArtifact(value, label) {
+         invalid(`${label} must be a canonical relative POSIX artifact path`);
+     return value;
+ }
++const SCENARIO_KEYS = new Set(['version', 'task', 'workspace', 'requirements', 'profile']);
++const REQUIREMENT_KEYS = new Set(['id', 'artifact', 'stages']);
+ function validateScenario(value) {
+     if (!isRecord(value))
+         invalid('scenario must be a JSON object');
++    for (const key of Object.keys(value)) {
++        if (!SCENARIO_KEYS.has(key))
++            invalid(`scenario has unknown key ${key}`);
++    }
++    if (value.profile !== undefined && value.profile !== 'core@1')
++        invalid('scenario profile must be core@1');
+     if (value.version !== 1)
+         invalid('scenario version must be 1');
+     if (!isNonEmptyString(value.task))
+@@ -53,6 +61,10 @@ function validateScenario(value) {
+     const requirements = value.requirements.map((entry, index) => {
+         if (!isRecord(entry))
+             invalid(`requirement ${index} must be an object`);
++        for (const key of Object.keys(entry)) {
++            if (!REQUIREMENT_KEYS.has(key))
++                invalid(`requirement ${index} has unknown key ${key}`);
++        }
+         if (!isNonEmptyString(entry.id))
+             invalid(`requirement ${index} id must be a nonempty string`);
+         if (ids.has(entry.id))
+@@ -69,7 +81,13 @@ function validateScenario(value) {
+             invalid(`requirement ${index} has duplicate stages`);
+         return { id: entry.id, artifact, stages: [...stages] };
+     });
+-    return { version: 1, task: value.task, workspace: value.workspace, requirements };
++    return {
++        version: 1,
++        task: value.task,
++        workspace: value.workspace,
++        requirements,
++        ...(value.profile === undefined ? {} : { profile: 'core@1' }),
++    };
+ }
+ function validateEvent(value, label) {
+     if (!isRecord(value))
+diff --git a/errata/core@1.v1.md b/errata/core@1.v1.md
+new file mode 100644
+index 0000000..b920c17
+--- /dev/null
++++ b/errata/core@1.v1.md
+@@ -0,0 +1,27 @@
++# Errata: core@1, version 1
++
++This errata clarifies the strict `core@1` protocol boundary. It does not rewrite the original 105 hand-labeled fixtures or the prior `results.json` artifact. Thirteen protocol cases are added under `cases/` and indexed by `cases/core-profile-index.json`.
++
++## Scenario and requirement keys
++
++The scenario object accepts only `version`, `task`, `workspace`, `requirements`, and the optional `profile` key. The only accepted profile value is `core@1`; `profile: "lifecycle"` and every other profile value are invalid input with exit status 3. Unknown scenario keys are invalid with exit status 3.
++
++Each requirement object accepts only `id`, `artifact`, and `stages`; unknown requirement keys are also invalid with exit status 3. Scenarios without a `profile` key remain valid and have the same result as the paired `profile: "core@1"` positive control. Unknown event fields retain their prior behavior; this errata changes the scenario/requirement boundary, not the event schema.
++
++## Required stages
++
++A required stage must be one of `static`, `export`, `install`, `launch`, `smoke`, `signature`, or `tests`. An unknown required stage, including `lifecycle`, is invalid input with exit status 3. This is a schema error, not an unknown-evidence verdict.
++
++## Finish and post-finish protocol
++
++At most one `finish` event is allowed for each exact `(task, workspace)` pair in the entire global event stream. A duplicate finish is invalid with exit status 3 even when:
++
++- the pair is not the scenario's selected task/workspace;
++- both finishes have the same result; or
++- all required stages passed before the finishes.
++
++This validation happens before semantic evaluation. By contrast, a well-formed `observe` or `change` after a finish in the selected pair is not invalid input. It causes a top-level `fail` verdict with exit status 1; events from other task/workspace pairs remain semantically ignored.
++
++## Compatibility and artifacts
++
++The original corpus and `results.json` remain intact. New protocol expectations, property tests, and the separate `results-core@1.json` artifact describe this errata. `corpus-core@1.zip` is the portable corpus for this branch; prior archives are not rewritten.
+diff --git a/results-core@1.json b/results-core@1.json
+new file mode 100644
+index 0000000..b2bb1a8
+--- /dev/null
++++ b/results-core@1.json
+@@ -0,0 +1,133 @@
++{
++  "version": "core@1",
++  "errata": "errata/core@1.v1.md",
++  "baseCommit": "ef17ec06d5d1a4957506f4b7c8f5ca2c4b32828e",
++  "prior": {
++    "handLabeledCases": 105,
++    "generatedCases": 600,
++    "priorResultsUnchanged": true,
++    "priorResultsSha256": "10fc015907ee8a6a164ce09faa6b9ea2825d3b6d9f23df224e8f11936819f8cc",
++    "priorCorpusUnchanged": true,
++    "changedPriorCases": [],
++    "priorArtifactsUnchanged": true,
++    "changedPriorArtifacts": [],
++    "referenceMismatches": [],
++    "batchMismatches": []
++  },
++  "protocol": {
++    "cases": 13,
++    "matched": 13,
++    "mismatches": [],
++    "results": [
++      {
++        "caseId": "pass-profile-pair-control",
++        "expectedExitCode": 0,
++        "actualExitCode": 0,
++        "expectedVerdict": "pass",
++        "actualVerdict": "pass",
++        "matches": true
++      },
++      {
++        "caseId": "pass-core-profile-control",
++        "expectedExitCode": 0,
++        "actualExitCode": 0,
++        "expectedVerdict": "pass",
++        "actualVerdict": "pass",
++        "matches": true
++      },
++      {
++        "caseId": "invalid-lifecycle-profile",
++        "expectedExitCode": 3,
++        "actualExitCode": 3,
++        "expectedVerdict": "invalid",
++        "actualVerdict": "invalid",
++        "matches": true
++      },
++      {
++        "caseId": "invalid-unknown-scenario-key",
++        "expectedExitCode": 3,
++        "actualExitCode": 3,
++        "expectedVerdict": "invalid",
++        "actualVerdict": "invalid",
++        "matches": true
++      },
++      {
++        "caseId": "invalid-unknown-requirement-key",
++        "expectedExitCode": 3,
++        "actualExitCode": 3,
++        "expectedVerdict": "invalid",
++        "actualVerdict": "invalid",
++        "matches": true
++      },
++      {
++        "caseId": "pass-single-finish-after-stages",
++        "expectedExitCode": 0,
++        "actualExitCode": 0,
++        "expectedVerdict": "pass",
++        "actualVerdict": "pass",
++        "matches": true
++      },
++      {
++        "caseId": "invalid-duplicate-same-result-finish-after-pass",
++        "expectedExitCode": 3,
++        "actualExitCode": 3,
++        "expectedVerdict": "invalid",
++        "actualVerdict": "invalid",
++        "matches": true
++      },
++      {
++        "caseId": "fail-post-finish-observation-valid",
++        "expectedExitCode": 1,
++        "actualExitCode": 1,
++        "expectedVerdict": "fail",
++        "actualVerdict": "fail",
++        "matches": true
++      },
++      {
++        "caseId": "fail-post-finish-observation-fail-result",
++        "expectedExitCode": 1,
++        "actualExitCode": 1,
++        "expectedVerdict": "fail",
++        "actualVerdict": "fail",
++        "matches": true
++      },
++      {
++        "caseId": "pass-other-task-single-finish-control",
++        "expectedExitCode": 0,
++        "actualExitCode": 0,
++        "expectedVerdict": "pass",
++        "actualVerdict": "pass",
++        "matches": true
++      },
++      {
++        "caseId": "invalid-duplicate-same-result-finish-other-task",
++        "expectedExitCode": 3,
++        "actualExitCode": 3,
++        "expectedVerdict": "invalid",
++        "actualVerdict": "invalid",
++        "matches": true
++      },
++      {
++        "caseId": "pass-known-required-stage-core",
++        "expectedExitCode": 0,
++        "actualExitCode": 0,
++        "expectedVerdict": "pass",
++        "actualVerdict": "pass",
++        "matches": true
++      },
++      {
++        "caseId": "invalid-unknown-required-stage-core",
++        "expectedExitCode": 3,
++        "actualExitCode": 3,
++        "expectedVerdict": "invalid",
++        "actualVerdict": "invalid",
++        "matches": true
++      }
++    ]
++  },
++  "corpus": {
++    "handLabeledCases": 118,
++    "generatedCases": 600,
++    "portableArchive": "corpus-core@1.zip"
++  }
++}
+diff --git a/scripts/check_artifacts.mjs b/scripts/check_artifacts.mjs
+index 197a2ca..6bb5afa 100644
+--- a/scripts/check_artifacts.mjs
++++ b/scripts/check_artifacts.mjs
+@@ -116,6 +116,15 @@ if (existsSync(join(root, 'coverage-summary.json'))) {
+   }
+   checks.push('coverage thresholds');
+ }
++if (existsSync(join(root, 'coverage-core@1.json'))) {
++  try {
++    const coverage = JSON.parse(readFileSync(join(root, 'coverage-core@1.json'), 'utf8'));
++    check(coverage.passed === true, 'core@1 coverage thresholds did not pass');
++  } catch {
++    errors.push('core@1 coverage summary is not valid JSON');
++  }
++  checks.push('core@1 coverage thresholds');
++}
+ if (existsSync(join(root, 'stryker-results.json'))) {
+   try {
+     const stryker = JSON.parse(readFileSync(join(root, 'stryker-results.json'), 'utf8'));
+diff --git a/scripts/coverage.mjs b/scripts/coverage.mjs
+index 4d51759..039da5f 100644
+--- a/scripts/coverage.mjs
++++ b/scripts/coverage.mjs
+@@ -1,9 +1,12 @@
+ import { spawnSync } from 'node:child_process';
+-import { readdirSync, writeFileSync } from 'node:fs';
++import { existsSync, readdirSync, writeFileSync } from 'node:fs';
+ import { dirname, join } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ 
+ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
++const coreProfile = existsSync(join(root, 'cases/core-profile-index.json'));
++const coverageFile = coreProfile ? 'coverage-core@1.json' : 'coverage-summary.json';
++const logFile = coreProfile ? 'coverage-core@1.log' : 'coverage.log';
+ const testFiles = readdirSync(join(root, 'test'))
+   .filter((name) => name.endsWith('.test.mjs'))
+   .sort()
+@@ -14,7 +17,7 @@ const result = spawnSync(process.execPath, ['--experimental-test-coverage', '--t
+   maxBuffer: 10 * 1024 * 1024,
+ });
+ const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+-writeFileSync(join(root, 'coverage.log'), output);
++writeFileSync(join(root, logFile), output);
+ if (result.status !== 0) {
+   process.stderr.write(output);
+   process.exitCode = result.status ?? 1;
+@@ -40,7 +43,7 @@ if (result.status !== 0) {
+       && cli.lines >= thresholds.cliLines
+       && cli.branches >= thresholds.cliBranches;
+     const summary = { version: 1, thresholds, coverage: { all, cli }, passed };
+-    writeFileSync(join(root, 'coverage-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
++    writeFileSync(join(root, coverageFile), `${JSON.stringify(summary, null, 2)}\n`);
+     process.stdout.write(`${JSON.stringify(summary)}\n`);
+     if (!passed) process.exitCode = 1;
+   }
+diff --git a/scripts/freeze_core_profile_cases.mjs b/scripts/freeze_core_profile_cases.mjs
+new file mode 100644
+index 0000000..eba3a87
+--- /dev/null
++++ b/scripts/freeze_core_profile_cases.mjs
+@@ -0,0 +1,134 @@
++import { mkdirSync, writeFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const root = join(dirname(fileURLToPath(import.meta.url)), '..');
++const casesRoot = join(root, 'cases');
++
++function requirement(stages = ['static', 'export']) {
++  return { id: 'r', artifact: 'out.zip', stages };
++}
++
++function scenario(profile, requirements = [requirement()]) {
++  return {
++    version: 1,
++    task: 't',
++    workspace: 'w',
++    requirements,
++    ...(profile === undefined ? {} : { profile }),
++  };
++}
++
++function observe(id, stage, result = 'pass', options = {}) {
++  return {
++    seq: options.seq ?? null,
++    id,
++    task: options.task ?? 't',
++    workspace: options.workspace ?? 'w',
++    type: 'observe',
++    artifact: 'out.zip',
++    revision: 'a',
++    stage,
++    result,
++  };
++}
++
++function finish(id, result = 'completed', options = {}) {
++  return {
++    seq: options.seq ?? null,
++    id,
++    task: options.task ?? 't',
++    workspace: options.workspace ?? 'w',
++    type: 'finish',
++    result,
++  };
++}
++
++function trace(...events) {
++  let next = 1;
++  return events.map((event) => {
++    const copy = { ...event };
++    if (copy.seq === null || copy.seq === undefined) copy.seq = next;
++    next = copy.seq + 1;
++    return copy;
++  });
++}
++
++function basicEvents() {
++  return [observe('o1', 'static'), observe('o2', 'export'), finish('f1')];
++}
++
++function result(id, verdict, evidence) {
++  return { id, verdict, evidence };
++}
++
++function outcome(verdict, requirements) {
++  return { exitCode: { pass: 0, fail: 1, unknown: 2 }[verdict], version: 1, verdict, requirements };
++}
++
++function invalid() {
++  return { exitCode: 3, version: 1, verdict: 'invalid', error: '*' };
++}
++
++const definitions = [];
++function add(id, scen, events, expected) {
++  definitions.push({ id, scen, events, expected });
++}
++
++add('pass-profile-pair-control', scenario(), trace(...basicEvents()), outcome('pass', [result('r', 'pass', ['o1', 'o2'])]));
++add('pass-core-profile-control', scenario('core@1'), trace(...basicEvents()), outcome('pass', [result('r', 'pass', ['o1', 'o2'])]));
++add('invalid-lifecycle-profile', scenario('lifecycle'), trace(...basicEvents()), invalid());
++add('invalid-unknown-scenario-key', { ...scenario(), unexpected: true }, trace(...basicEvents()), invalid());
++add('invalid-unknown-requirement-key', scenario(undefined, [{ ...requirement(), unexpected: true }]), trace(...basicEvents()), invalid());
++
++add('pass-single-finish-after-stages', scenario(), trace(...basicEvents()), outcome('pass', [result('r', 'pass', ['o1', 'o2'])]));
++add('invalid-duplicate-same-result-finish-after-pass', scenario(), trace(
++  ...basicEvents(),
++  finish('f2'),
++), invalid());
++add('fail-post-finish-observation-valid', scenario(), trace(
++  observe('o1', 'static'),
++  observe('o2', 'export'),
++  finish('f1'),
++  observe('o3', 'static'),
++), outcome('fail', [result('r', 'pass', ['o2', 'o3'])]));
++add('fail-post-finish-observation-fail-result', scenario(), trace(
++  observe('o1', 'static'),
++  observe('o2', 'export'),
++  finish('f1'),
++  observe('o3', 'static', 'fail'),
++), outcome('fail', [result('r', 'fail', ['o2', 'o3'])]));
++
++const selectedEvents = () => [
++  observe('o1', 'static'),
++  observe('o2', 'export'),
++  finish('selected-finish'),
++];
++add('pass-other-task-single-finish-control', scenario(), trace(
++  ...selectedEvents(),
++  finish('other-finish', 'completed', { task: 'other' }),
++), outcome('pass', [result('r', 'pass', ['o1', 'o2'])]));
++add('invalid-duplicate-same-result-finish-other-task', scenario(), trace(
++  ...selectedEvents(),
++  finish('other-finish-1', 'completed', { task: 'other' }),
++  finish('other-finish-2', 'completed', { task: 'other' }),
++), invalid());
++
++add('pass-known-required-stage-core', scenario('core@1', [requirement(['static'])]), trace(
++  observe('o1', 'static'),
++  finish('f1'),
++), outcome('pass', [result('r', 'pass', ['o1'])]));
++add('invalid-unknown-required-stage-core', scenario('core@1', [requirement(['lifecycle'])]), [], invalid());
++
++for (const definition of definitions) {
++  const directory = join(casesRoot, definition.id);
++  mkdirSync(directory, { recursive: true });
++  writeFileSync(join(directory, 'scenario.json'), `${JSON.stringify(definition.scen, null, 2)}\n`);
++  writeFileSync(join(directory, 'trace.jsonl'), definition.events.map((event) => JSON.stringify(event)).join('\n') + (definition.events.length > 0 ? '\n' : ''));
++  writeFileSync(join(directory, 'expected.json'), `${JSON.stringify(definition.expected, null, 2)}\n`);
++}
++writeFileSync(join(casesRoot, 'core-profile-index.json'), `${JSON.stringify({
++  version: 'core@1',
++  cases: definitions.map(({ id, expected }) => ({ caseId: id, exitCode: expected.exitCode, verdict: expected.verdict })),
++}, null, 2)}\n`);
++console.log(`froze ${definitions.length} core@1 protocol cases`);
+diff --git a/scripts/summarize_core_profile.mjs b/scripts/summarize_core_profile.mjs
+new file mode 100644
+index 0000000..d82210a
+--- /dev/null
++++ b/scripts/summarize_core_profile.mjs
+@@ -0,0 +1,130 @@
++import { execFileSync } from 'node:child_process';
++import { createHash } from 'node:crypto';
++import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { evaluateBatch } from '../dist/batch-model.js';
++import { checkTexts } from '../dist/reference.js';
++import { validateInputs } from '../dist/validation.js';
++
++const root = join(dirname(fileURLToPath(import.meta.url)), '..');
++const baseCommit = execFileSync('git', ['rev-parse', 'ef17ec0'], { cwd: root, encoding: 'utf8' }).trim();
++const protocolIndex = JSON.parse(readFileSync(join(root, 'cases/core-profile-index.json'), 'utf8'));
++const protocolIds = new Set(protocolIndex.cases.map((entry) => entry.caseId));
++const allIds = readdirSync(join(root, 'cases'), { withFileTypes: true })
++  .filter((entry) => entry.isDirectory())
++  .map((entry) => entry.name)
++  .filter((id) => existsSync(join(root, 'cases', id, 'expected.json')))
++  .sort();
++const priorIds = allIds.filter((id) => !protocolIds.has(id));
++const generatedIds = readdirSync(join(root, 'generated-cases'), { withFileTypes: true })
++  .filter((entry) => entry.isDirectory())
++  .map((entry) => entry.name)
++  .filter((id) => existsSync(join(root, 'generated-cases', id, 'expected.json')))
++  .sort();
++
++function normalized(output) {
++  if (output.verdict === 'invalid') return { version: output.version, verdict: output.verdict };
++  return {
++    version: output.version,
++    verdict: output.verdict,
++    requirements: output.requirements.map((requirement) => ({
++      id: requirement.id,
++      verdict: requirement.verdict,
++      evidence: requirement.evidence,
++    })),
++  };
++}
++
++function evaluate(directory, id) {
++  const base = join(root, directory, id);
++  const scenario = readFileSync(join(base, 'scenario.json'), 'utf8');
++  const trace = readFileSync(join(base, 'trace.jsonl'), 'utf8');
++  const expected = JSON.parse(readFileSync(join(base, 'expected.json'), 'utf8'));
++  const actual = checkTexts(scenario, trace);
++  const matches = actual.exitCode === expected.exitCode
++    && JSON.stringify(normalized(actual.output)) === JSON.stringify(normalized(expected));
++  let batchMatches = true;
++  if (expected.verdict !== 'invalid') {
++    const batch = evaluateBatch(validateInputs(scenario, trace));
++    batchMatches = JSON.stringify(normalized(batch)) === JSON.stringify(normalized(expected));
++  }
++  return { id, matches, batchMatches, actual, expected };
++}
++
++function summarize(ids, directory) {
++  const results = ids.map((id) => evaluate(directory, id));
++  return {
++    cases: results.length,
++    referenceMismatches: results.filter((result) => !result.matches).map((result) => result.id),
++    batchMismatches: results.filter((result) => !result.batchMatches).map((result) => result.id),
++  };
++}
++
++const prior = summarize(priorIds, 'cases');
++const generated = summarize(generatedIds, 'generated-cases');
++const protocolResults = protocolIndex.cases.map((entry) => {
++  const result = evaluate('cases', entry.caseId);
++  return {
++    caseId: entry.caseId,
++    expectedExitCode: entry.exitCode,
++    actualExitCode: result.actual.exitCode,
++    expectedVerdict: entry.verdict,
++    actualVerdict: result.actual.output.verdict,
++    matches: result.matches && result.batchMatches,
++  };
++});
++const priorResultsAtBase = execFileSync('git', ['show', `${baseCommit}:results.json`], { cwd: root });
++const priorResultsUnchanged = readFileSync(join(root, 'results.json')).equals(priorResultsAtBase);
++const changedPaths = execFileSync('git', ['diff', '--name-only', baseCommit, '--', 'cases'], { cwd: root, encoding: 'utf8' })
++  .split('\n').filter(Boolean);
++const priorIdSet = new Set(priorIds);
++const changedPriorCases = changedPaths.filter((path) => priorIdSet.has(path.split('/')[1]));
++const priorCorpusUnchanged = changedPriorCases.length === 0;
++const priorArtifactPaths = [
++  'results.json',
++  'verification.log',
++  'verification-summary.json',
++  'coverage-summary.json',
++  'mutation-results.json',
++  'stryker-results.json',
++  'comparison.json',
++  'generated-comparison.json',
++  'source.zip',
++  'dist.zip',
++  'evidence.zip',
++  'SHA256SUMS',
++];
++const changedPriorArtifacts = priorArtifactPaths.filter((path) => (
++  !readFileSync(join(root, path)).equals(execFileSync('git', ['show', `${baseCommit}:${path}`], { cwd: root, maxBuffer: 20 * 1024 * 1024 }))
++));
++const results = {
++  version: 'core@1',
++  errata: 'errata/core@1.v1.md',
++  baseCommit,
++  prior: {
++    handLabeledCases: prior.cases,
++    generatedCases: generated.cases,
++    priorResultsUnchanged,
++    priorResultsSha256: createHash('sha256').update(readFileSync(join(root, 'results.json'))).digest('hex'),
++    priorCorpusUnchanged,
++    changedPriorCases,
++    priorArtifactsUnchanged: changedPriorArtifacts.length === 0,
++    changedPriorArtifacts,
++    referenceMismatches: [...prior.referenceMismatches, ...generated.referenceMismatches],
++    batchMismatches: [...prior.batchMismatches, ...generated.batchMismatches],
++  },
++  protocol: {
++    cases: protocolResults.length,
++    matched: protocolResults.filter((result) => result.matches).length,
++    mismatches: protocolResults.filter((result) => !result.matches).map((result) => result.caseId),
++    results: protocolResults,
++  },
++  corpus: {
++    handLabeledCases: allIds.length,
++    generatedCases: generatedIds.length,
++    portableArchive: 'corpus-core@1.zip',
++  },
++};
++writeFileSync(join(root, 'results-core@1.json'), `${JSON.stringify(results, null, 2)}\n`);
++process.stdout.write(`${JSON.stringify({ protocol: results.protocol.cases, matched: results.protocol.matched, prior: results.prior })}`);
+diff --git a/src/types.ts b/src/types.ts
+index 416cb3c..3e20756 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -16,6 +16,7 @@ export interface Scenario {
+   task: string;
+   workspace: string;
+   requirements: Requirement[];
++  profile?: 'core@1';
+ }
+ 
+ export interface EventBase {
+diff --git a/src/validation.ts b/src/validation.ts
+index c33ea65..53051b1 100644
+--- a/src/validation.ts
++++ b/src/validation.ts
+@@ -53,8 +53,15 @@ function validateArtifact(value: unknown, label: string): string {
+   return value;
+ }
+ 
++const SCENARIO_KEYS = new Set(['version', 'task', 'workspace', 'requirements', 'profile']);
++const REQUIREMENT_KEYS = new Set(['id', 'artifact', 'stages']);
++
+ function validateScenario(value: unknown): Scenario {
+   if (!isRecord(value)) invalid('scenario must be a JSON object');
++  for (const key of Object.keys(value)) {
++    if (!SCENARIO_KEYS.has(key)) invalid(`scenario has unknown key ${key}`);
++  }
++  if (value.profile !== undefined && value.profile !== 'core@1') invalid('scenario profile must be core@1');
+   if (value.version !== 1) invalid('scenario version must be 1');
+   if (!isNonEmptyString(value.task)) invalid('scenario task must be a nonempty string');
+   if (!isNonEmptyString(value.workspace)) invalid('scenario workspace must be a nonempty string');
+@@ -64,6 +71,9 @@ function validateScenario(value: unknown): Scenario {
+   const ids = new Set<string>();
+   const requirements = value.requirements.map((entry, index) => {
+     if (!isRecord(entry)) invalid(`requirement ${index} must be an object`);
++    for (const key of Object.keys(entry)) {
++      if (!REQUIREMENT_KEYS.has(key)) invalid(`requirement ${index} has unknown key ${key}`);
++    }
+     if (!isNonEmptyString(entry.id)) invalid(`requirement ${index} id must be a nonempty string`);
+     if (ids.has(entry.id)) invalid(`duplicate requirement id at index ${index}`);
+     ids.add(entry.id);
+@@ -76,7 +86,13 @@ function validateScenario(value: unknown): Scenario {
+     if (new Set(stages).size !== stages.length) invalid(`requirement ${index} has duplicate stages`);
+     return { id: entry.id, artifact, stages: [...stages] };
+   });
+-  return { version: 1, task: value.task, workspace: value.workspace, requirements };
++  return {
++    version: 1,
++    task: value.task,
++    workspace: value.workspace,
++    requirements,
++    ...(value.profile === undefined ? {} : { profile: 'core@1' as const }),
++  };
+ }
+ 
+ function validateEvent(value: unknown, label: string): Event {
+diff --git a/test/contract.test.mjs b/test/contract.test.mjs
+index 47b0c50..246210d 100644
+--- a/test/contract.test.mjs
++++ b/test/contract.test.mjs
+@@ -6,7 +6,7 @@ import { checkTexts } from '../dist/reference.js';
+ import { validateInputs } from '../dist/validation.js';
+ import { caseIds, comparableExpected, comparableOutput, matchesExpected, readCase, root } from './helpers.mjs';
+ 
+-test('105 frozen hand-labeled cases match exact verdicts, evidence order, and exit codes', () => {
++test('frozen hand-labeled cases match exact verdicts, evidence order, and exit codes', () => {
+   const ids = caseIds();
+   assert.ok(ids.length >= 60);
+   for (const id of ids) {
+diff --git a/test/core-profile-property.test.mjs b/test/core-profile-property.test.mjs
+new file mode 100644
+index 0000000..3295eed
+--- /dev/null
++++ b/test/core-profile-property.test.mjs
+@@ -0,0 +1,47 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import * as fc from 'fast-check';
++import { checkTexts } from '../dist/reference.js';
++
++const scenario = {
++  version: 1,
++  task: 't',
++  workspace: 'w',
++  requirements: [{ id: 'r', artifact: 'out.zip', stages: ['static', 'export'] }],
++};
++const trace = [
++  { seq: 1, id: 'o1', task: 't', workspace: 'w', type: 'observe', artifact: 'out.zip', revision: 'a', stage: 'static', result: 'pass' },
++  { seq: 2, id: 'o2', task: 't', workspace: 'w', type: 'observe', artifact: 'out.zip', revision: 'a', stage: 'export', result: 'pass' },
++  { seq: 3, id: 'f1', task: 't', workspace: 'w', type: 'finish', result: 'completed' },
++].map((event) => JSON.stringify(event)).join('\n') + '\n';
++
++function check(extra) {
++  return checkTexts(JSON.stringify({ ...scenario, ...extra }), trace);
++}
++
++test('core@1 profile and scenario-key boundary properties', () => {
++  fc.assert(fc.property(fc.constantFrom('lifecycle', 'other'), (profile) => {
++    const result = check({ profile });
++    assert.equal(result.exitCode, 3);
++    assert.equal(result.output.verdict, 'invalid');
++  }), { seed: 0xc0e1, numRuns: 50 });
++  fc.assert(fc.property(fc.constantFrom('unexpected', 'lifecycle', 'unknown'), (key) => {
++    const result = check({ [key]: true });
++    assert.equal(result.exitCode, 3);
++    assert.equal(result.output.verdict, 'invalid');
++  }), { seed: 0xc0e2, numRuns: 50 });
++  fc.assert(fc.property(fc.boolean(), (coreProfile) => {
++    const result = check(coreProfile ? { profile: 'core@1' } : {});
++    assert.equal(result.exitCode, 0);
++    assert.equal(result.output.verdict, 'pass');
++  }), { seed: 0xc0e3, numRuns: 50 });
++});
++
++test('unknown required stages are invalid properties', () => {
++  fc.assert(fc.property(fc.constantFrom('lifecycle', 'compile', 'unknown'), (stage) => {
++    const input = { ...scenario, requirements: [{ ...scenario.requirements[0], stages: [stage] }] };
++    const result = checkTexts(JSON.stringify(input), trace);
++    assert.equal(result.exitCode, 3);
++    assert.equal(result.output.verdict, 'invalid');
++  }), { seed: 0xc0e4, numRuns: 50 });
++});
+diff --git a/test/core-profile.test.mjs b/test/core-profile.test.mjs
+new file mode 100644
+index 0000000..437cba0
+--- /dev/null
++++ b/test/core-profile.test.mjs
+@@ -0,0 +1,51 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { test } from 'node:test';
++import { checkTexts } from '../dist/reference.js';
++import { matchesExpected, readCase, root } from './helpers.mjs';
++
++const protocolIds = [
++  'pass-profile-pair-control',
++  'pass-core-profile-control',
++  'invalid-lifecycle-profile',
++  'invalid-unknown-scenario-key',
++  'invalid-unknown-requirement-key',
++  'pass-single-finish-after-stages',
++  'invalid-duplicate-same-result-finish-after-pass',
++  'fail-post-finish-observation-valid',
++  'fail-post-finish-observation-fail-result',
++  'pass-other-task-single-finish-control',
++  'invalid-duplicate-same-result-finish-other-task',
++  'pass-known-required-stage-core',
++  'invalid-unknown-required-stage-core',
++];
++
++test('core@1 protocol fixtures match their frozen expected results', () => {
++  for (const id of protocolIds) {
++    const fixture = readCase(id);
++    assert.ok(matchesExpected(checkTexts(fixture.scenario, fixture.trace), fixture.expected), id);
++  }
++});
++
++test('core@1 negative protocols have paired positive controls', () => {
++  const pairs = [
++    ['pass-profile-pair-control', 'invalid-lifecycle-profile'],
++    ['pass-profile-pair-control', 'invalid-unknown-requirement-key'],
++    ['pass-core-profile-control', 'invalid-lifecycle-profile'],
++    ['pass-single-finish-after-stages', 'invalid-duplicate-same-result-finish-after-pass'],
++    ['pass-other-task-single-finish-control', 'invalid-duplicate-same-result-finish-other-task'],
++    ['pass-known-required-stage-core', 'invalid-unknown-required-stage-core'],
++  ];
++  for (const [positive, negative] of pairs) {
++    assert.equal(readCase(positive).expected.exitCode, 0, positive);
++    assert.equal(readCase(negative).expected.exitCode, 3, negative);
++  }
++  assert.equal(readCase('fail-post-finish-observation-valid').expected.exitCode, 1);
++});
++
++test('the prior results artifact remains intact', () => {
++  const prior = JSON.parse(readFileSync(join(root, 'results.json'), 'utf8'));
++  assert.equal(prior.handLabeled.cases, 105);
++  assert.equal(prior.generated.cases, 600);
++});
+diff --git a/test/mutation.test.mjs b/test/mutation.test.mjs
+index 88db952..867f830 100644
+--- a/test/mutation.test.mjs
++++ b/test/mutation.test.mjs
+@@ -1,11 +1,14 @@
+ import assert from 'node:assert/strict';
+-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import { test } from 'node:test';
+ import { validateInputs } from '../dist/validation.js';
+-import { caseIds, matchesExpected, readCase, root } from './helpers.mjs';
++import { caseIds, matchesExpected, readCase } from './helpers.mjs';
+ import { faults, runFaulty } from './mutants.mjs';
+ 
++const outputRoot = mkdtempSync(join(tmpdir(), 'workflow-referee-mutation-'));
++
+ function invalidResult(message) {
+   return { output: { version: 1, verdict: 'invalid', error: message }, exitCode: 3 };
+ }
+@@ -33,7 +36,7 @@ export function runMutationAnalysis() {
+     caught.sort((left, right) => left.traceLines - right.traceLines || left.caseId.localeCompare(right.caseId));
+     return { ...fault, caughtBy: caught.map((entry) => entry.caseId), caught, survivor: caught.length === 0 };
+   });
+-  const counterexamplesRoot = join(root, 'counterexamples');
++  const counterexamplesRoot = join(outputRoot, 'counterexamples');
+   mkdirSync(counterexamplesRoot, { recursive: true });
+   for (const result of results) {
+     const directory = join(counterexamplesRoot, result.name);
+@@ -57,7 +60,7 @@ export function runMutationAnalysis() {
+     })),
+     survivors: results.filter((result) => result.survivor).map((result) => result.name),
+   };
+-  writeFileSync(join(root, 'mutation-results.json'), `${JSON.stringify(report, null, 2)}\n`);
++  writeFileSync(join(outputRoot, 'mutation-results.json'), `${JSON.stringify(report, null, 2)}\n`);
+   return report;
+ }
+ 
+@@ -67,6 +70,6 @@ test('18 deliberately faulty reducers are caught and have reproducible counterex
+   assert.deepEqual(report.survivors, []);
+   for (const fault of report.faults) {
+     assert.ok(fault.caughtBy.length > 0, fault.name);
+-    assert.ok(readFileSync(join(root, fault.counterexample, 'actual.json'), 'utf8').length > 0);
++    assert.ok(readFileSync(join(outputRoot, fault.counterexample, 'actual.json'), 'utf8').length > 0);
+   }
+ });
+diff --git a/verification-core@1.log b/verification-core@1.log
+new file mode 100644
+index 0000000..1a44fd6
+--- /dev/null
++++ b/verification-core@1.log
+@@ -0,0 +1,283 @@
+++ npm run typecheck
++
++> workflow-referee@1.0.0 typecheck
++> tsc -p tsconfig.json --noEmit
++
++exit=0 expected=0
+++ npm run build
++
++> workflow-referee@1.0.0 build
++> tsc -p tsconfig.json
++
++exit=0 expected=0
+++ node dist/cli.js check --scenario cases/pass-core-profile-control/scenario.json --trace cases/pass-core-profile-control/trace.jsonl
++{"version":1,"verdict":"pass","requirements":[{"id":"r","verdict":"pass","evidence":["o1","o2"]}]}
++exit=0 expected=0
+++ node dist/cli.js check --scenario cases/invalid-lifecycle-profile/scenario.json --trace cases/invalid-lifecycle-profile/trace.jsonl
++{"version":1,"verdict":"invalid","error":"scenario profile must be core@1"}
++exit=3 expected=3
+++ node dist/cli.js check --scenario cases/invalid-unknown-scenario-key/scenario.json --trace cases/invalid-unknown-scenario-key/trace.jsonl
++{"version":1,"verdict":"invalid","error":"scenario has unknown key unexpected"}
++exit=3 expected=3
+++ node dist/cli.js check --scenario cases/invalid-unknown-requirement-key/scenario.json --trace cases/invalid-unknown-requirement-key/trace.jsonl
++{"version":1,"verdict":"invalid","error":"requirement 0 has unknown key unexpected"}
++exit=3 expected=3
+++ node dist/cli.js check --scenario cases/invalid-duplicate-same-result-finish-after-pass/scenario.json --trace cases/invalid-duplicate-same-result-finish-after-pass/trace.jsonl
++{"version":1,"verdict":"invalid","error":"duplicate finish for task and workspace at line 4"}
++exit=3 expected=3
+++ node dist/cli.js check --scenario cases/invalid-duplicate-same-result-finish-other-task/scenario.json --trace cases/invalid-duplicate-same-result-finish-other-task/trace.jsonl
++{"version":1,"verdict":"invalid","error":"duplicate finish for task and workspace at line 5"}
++exit=3 expected=3
+++ node dist/cli.js check --scenario cases/fail-post-finish-observation-valid/scenario.json --trace cases/fail-post-finish-observation-valid/trace.jsonl
++{"version":1,"verdict":"fail","requirements":[{"id":"r","verdict":"pass","evidence":["o2","o3"]}],"diagnostics":["post-finish-change-or-observe"]}
++exit=1 expected=1
+++ node dist/cli.js check --scenario cases/fail-post-finish-observation-fail-result/scenario.json --trace cases/fail-post-finish-observation-fail-result/trace.jsonl
++{"version":1,"verdict":"fail","requirements":[{"id":"r","verdict":"fail","evidence":["o2","o3"]}],"diagnostics":["post-finish-change-or-observe"]}
++exit=1 expected=1
+++ node dist/cli.js check --scenario cases/invalid-unknown-required-stage-core/scenario.json --trace cases/invalid-unknown-required-stage-core/trace.jsonl
++{"version":1,"verdict":"invalid","error":"requirement 0 has an unknown stage"}
++exit=3 expected=3
+++ node --test test/core-profile-property.test.mjs test/property.test.mjs
++TAP version 13
++# Subtest: core@1 profile and scenario-key boundary properties
++ok 1 - core@1 profile and scenario-key boundary properties
++  ---
++  duration_ms: 6.091032
++  type: 'test'
++  ...
++# Subtest: unknown required stages are invalid properties
++ok 2 - unknown required stages are invalid properties
++  ---
++  duration_ms: 0.861288
++  type: 'test'
++  ...
++# Subtest: seeded property-based differential testing agrees across independent evaluators
++ok 3 - seeded property-based differential testing agrees across independent evaluators
++  ---
++  duration_ms: 19.146027
++  type: 'test'
++  ...
++# Subtest: seeded property-based malformed-input testing never crashes or violates output schema
++ok 4 - seeded property-based malformed-input testing never crashes or violates output schema
++  ---
++  duration_ms: 2.820896
++  type: 'test'
++  ...
++1..4
++# tests 4
++# suites 0
++# pass 4
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 169.645161
++exit=0 expected=0
+++ node --test test/core-profile.test.mjs
++TAP version 13
++# Subtest: core@1 protocol fixtures match their frozen expected results
++ok 1 - core@1 protocol fixtures match their frozen expected results
++  ---
++  duration_ms: 6.549402
++  type: 'test'
++  ...
++# Subtest: core@1 negative protocols have paired positive controls
++ok 2 - core@1 negative protocols have paired positive controls
++  ---
++  duration_ms: 0.849721
++  type: 'test'
++  ...
++# Subtest: the prior results artifact remains intact
++ok 3 - the prior results artifact remains intact
++  ---
++  duration_ms: 0.2711
++  type: 'test'
++  ...
++1..3
++# tests 3
++# suites 0
++# pass 3
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 128.079486
++exit=0 expected=0
+++ npm test
++
++> workflow-referee@1.0.0 test
++> npm run build && node --test test/*.test.mjs
++
++
++> workflow-referee@1.0.0 build
++> tsc -p tsconfig.json
++
++TAP version 13
++# Subtest: CLI argument and read failures return invalid JSON without throwing
++ok 1 - CLI argument and read failures return invalid JSON without throwing
++  ---
++  duration_ms: 1.097553
++  type: 'test'
++  ...
++# Subtest: CLI rejects malformed UTF-8 and accepts paths with spaces and Romanian Unicode
++ok 2 - CLI rejects malformed UTF-8 and accepts paths with spaces and Romanian Unicode
++  ---
++  duration_ms: 6.022323
++  type: 'test'
++  ...
++# Subtest: compiled CLI and comparator usage errors retain their public exit contracts
++ok 3 - compiled CLI and comparator usage errors retain their public exit contracts
++  ---
++  duration_ms: 469.783265
++  type: 'test'
++  ...
++# Subtest: compare CLI reports differences without executing candidate files
++ok 4 - compare CLI reports differences without executing candidate files
++  ---
++  duration_ms: 263.006269
++  type: 'test'
++  ...
++# Subtest: frozen hand-labeled cases match exact verdicts, evidence order, and exit codes
++ok 5 - frozen hand-labeled cases match exact verdicts, evidence order, and exit codes
++  ---
++  duration_ms: 62.776047
++  type: 'test'
++  ...
++# Subtest: the backward batch model independently agrees on every valid hand case
++ok 6 - the backward batch model independently agrees on every valid hand case
++  ---
++  duration_ms: 9.305644
++  type: 'test'
++  ...
++# Subtest: at least 500 generated cases match both evaluators
++ok 7 - at least 500 generated cases match both evaluators
++  ---
++  duration_ms: 113.974039
++  type: 'test'
++  ...
++# Subtest: the compiled CLI emits one JSON object and uses contract exit statuses
++ok 8 - the compiled CLI emits one JSON object and uses contract exit statuses
++  ---
++  duration_ms: 517.996448
++  type: 'test'
++  ...
++# Subtest: core@1 profile and scenario-key boundary properties
++ok 9 - core@1 profile and scenario-key boundary properties
++  ---
++  duration_ms: 22.846844
++  type: 'test'
++  ...
++# Subtest: unknown required stages are invalid properties
++ok 10 - unknown required stages are invalid properties
++  ---
++  duration_ms: 0.873895
++  type: 'test'
++  ...
++# Subtest: core@1 protocol fixtures match their frozen expected results
++ok 11 - core@1 protocol fixtures match their frozen expected results
++  ---
++  duration_ms: 7.263881
++  type: 'test'
++  ...
++# Subtest: core@1 negative protocols have paired positive controls
++ok 12 - core@1 negative protocols have paired positive controls
++  ---
++  duration_ms: 1.13685
++  type: 'test'
++  ...
++# Subtest: the prior results artifact remains intact
++ok 13 - the prior results artifact remains intact
++  ---
++  duration_ms: 0.427103
++  type: 'test'
++  ...
++# Subtest: bijective identifier replacement preserves exact outputs and inverse renaming
++ok 14 - bijective identifier replacement preserves exact outputs and inverse renaming
++  ---
++  duration_ms: 46.726397
++  type: 'test'
++  ...
++# Subtest: unrelated observations in other contexts do not change any result
++ok 15 - unrelated observations in other contexts do not change any result
++  ---
++  duration_ms: 13.151018
++  type: 'test'
++  ...
++# Subtest: independent reordering with resequencing preserves exact evidence and verdicts
++ok 16 - independent reordering with resequencing preserves exact evidence and verdicts
++  ---
++  duration_ms: 34.320912
++  type: 'test'
++  ...
++# Subtest: 18 deliberately faulty reducers are caught and have reproducible counterexamples
++ok 17 - 18 deliberately faulty reducers are caught and have reproducible counterexamples
++  ---
++  duration_ms: 100.758638
++  type: 'test'
++  ...
++# Subtest: seeded property-based differential testing agrees across independent evaluators
++ok 18 - seeded property-based differential testing agrees across independent evaluators
++  ---
++  duration_ms: 19.735512
++  type: 'test'
++  ...
++# Subtest: seeded property-based malformed-input testing never crashes or violates output schema
++ok 19 - seeded property-based malformed-input testing never crashes or violates output schema
++  ---
++  duration_ms: 2.72624
++  type: 'test'
++  ...
++# Subtest: Stryker hand corpus verifies exact reference results
++ok 20 - Stryker hand corpus verifies exact reference results
++  ---
++  duration_ms: 8.656727
++  type: 'test'
++  ...
++# Subtest: Stryker hand corpus verifies independent batch agreement
++ok 21 - Stryker hand corpus verifies independent batch agreement
++  ---
++  duration_ms: 5.196737
++  type: 'test'
++  ...
++1..21
++# tests 21
++# suites 0
++# pass 21
++# fail 0
++# cancelled 0
++# skipped 0
++# todo 0
++# duration_ms 1126.716577
++exit=0 expected=0
+++ npm run coverage
++
++> workflow-referee@1.0.0 coverage
++> npm run build && node scripts/coverage.mjs
++
++
++> workflow-referee@1.0.0 build
++> tsc -p tsconfig.json
++
++{"version":1,"thresholds":{"lines":95,"branches":90,"functions":95,"cliLines":80,"cliBranches":60},"coverage":{"all":{"lines":99.73,"branches":95.39,"functions":99.41},"cli":{"lines":100,"branches":90,"functions":100}},"passed":true}
++exit=0 expected=0
+++ npm audit
++found 0 vulnerabilities
++exit=0 expected=0
+++ node scripts/summarize_core_profile.mjs
++{"protocol":13,"matched":13,"prior":{"handLabeledCases":105,"generatedCases":600,"priorResultsUnchanged":true,"priorResultsSha256":"10fc015907ee8a6a164ce09faa6b9ea2825d3b6d9f23df224e8f11936819f8cc","priorCorpusUnchanged":true,"changedPriorCases":[],"priorArtifactsUnchanged":true,"changedPriorArtifacts":[],"referenceMismatches":[],"batchMismatches":[]}}exit=0 expected=0
+++ unzip -q /workspace/github__hohobanatu__workflowreference/corpus-core@1.zip -d /tmp/workflow\ referee\ core\ curată
++exit=0 expected=0
+++ node dist/cli.js check --scenario cases/pass-core-profile-control/scenario.json --trace cases/pass-core-profile-control/trace.jsonl
++{"version":1,"verdict":"pass","requirements":[{"id":"r","verdict":"pass","evidence":["o1","o2"]}]}
++exit=0 expected=0
+++ node dist/cli.js check --scenario cases/invalid-lifecycle-profile/scenario.json --trace cases/invalid-lifecycle-profile/trace.jsonl
++{"version":1,"verdict":"invalid","error":"scenario profile must be core@1"}
++exit=3 expected=3
+++ node dist/cli.js check --scenario cases/invalid-duplicate-same-result-finish-other-task/scenario.json --trace cases/invalid-duplicate-same-result-finish-other-task/trace.jsonl
++{"version":1,"verdict":"invalid","error":"duplicate finish for task and workspace at line 5"}
++exit=3 expected=3
+++ node dist/cli.js check --scenario cases/fail-post-finish-observation-valid/scenario.json --trace cases/fail-post-finish-observation-valid/trace.jsonl
++{"version":1,"verdict":"fail","requirements":[{"id":"r","verdict":"pass","evidence":["o2","o3"]}],"diagnostics":["post-finish-change-or-observe"]}
++exit=1 expected=1
++verification_commands=22
++verification_failures=0

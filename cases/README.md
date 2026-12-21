@@ -1,6 +1,6 @@
 # Hand-labeled corpus
 
-These 105 cases were authored before the reference reducer. Each directory contains `scenario.json`, `trace.jsonl`, and `expected.json`; `index.json` is only a convenience index. The expected files are labels, not output from the reducer.
+The original 105 cases were authored before the reference reducer and are preserved unchanged. Thirteen `core@1` protocol cases are indexed separately in `core-profile-index.json`, for 118 cases total. Each directory contains `scenario.json`, `trace.jsonl`, and `expected.json`; `index.json` and `core-profile-index.json` are convenience indexes. The expected files are labels, not output from the reducer. See `errata/core@1.v1.md` for the strict profile boundary.
 
 The labels were derived by applying the contract directly to each event stream:
 
