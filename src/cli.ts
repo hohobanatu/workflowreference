@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { TextDecoder } from 'node:util';
+import { pathToFileURL } from 'node:url';
 import { checkTexts } from './reference.js';
 import type { CheckResult } from './types.js';
 
@@ -45,4 +46,7 @@ export function main(args: string[] = process.argv.slice(2)): number {
   return result.exitCode;
 }
 
-process.exitCode = main();
+const invoked = process.argv[1];
+if (invoked !== undefined && import.meta.url === pathToFileURL(invoked).href) {
+  process.exitCode = main();
+}

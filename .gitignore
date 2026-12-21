@@ -1,3 +1,8 @@
 node_modules/
 candidate-output/
+coverage.log
+.stryker-tmp/
+reports/
+replay-generated/
+*.tsbuildinfo
 .DS_Store

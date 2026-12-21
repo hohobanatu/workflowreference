@@ -1,22 +1,22 @@
-+ unzip -q /workspace/github__hohobanatu__workflowreference/source.zip -d /tmp/workflow\ referee\ curată 
++ unzip -q /workspace/github__hohobanatu__workflowreference/source.zip -d /tmp/workflow\ referee\ curată
 exit=0 expected=0
-+ npm ci --no-audit --no-fund 
++ npm ci --no-audit --no-fund
 
-added 3 packages in 960ms
+added 173 packages in 4s
 exit=0 expected=0
-+ npm run typecheck 
++ npm run typecheck
 
 > workflow-referee@1.0.0 typecheck
 > tsc -p tsconfig.json --noEmit
 
 exit=0 expected=0
-+ npm run build 
++ npm run build
 
 > workflow-referee@1.0.0 build
 > tsc -p tsconfig.json
 
 exit=0 expected=0
-+ npm test 
++ npm test
 
 > workflow-referee@1.0.0 test
 > npm run build && node --test test/*.test.mjs
@@ -26,100 +26,842 @@ exit=0 expected=0
 > tsc -p tsconfig.json
 
 TAP version 13
-# Subtest: compare CLI reports differences without executing candidate files
-ok 1 - compare CLI reports differences without executing candidate files
+# Subtest: CLI argument and read failures return invalid JSON without throwing
+ok 1 - CLI argument and read failures return invalid JSON without throwing
   ---
-  duration_ms: 160.661755
+  duration_ms: 1.511747
+  type: 'test'
+  ...
+# Subtest: CLI rejects malformed UTF-8 and accepts paths with spaces and Romanian Unicode
+ok 2 - CLI rejects malformed UTF-8 and accepts paths with spaces and Romanian Unicode
+  ---
+  duration_ms: 6.313363
+  type: 'test'
+  ...
+# Subtest: compiled CLI and comparator usage errors retain their public exit contracts
+ok 3 - compiled CLI and comparator usage errors retain their public exit contracts
+  ---
+  duration_ms: 364.890017
+  type: 'test'
+  ...
+# Subtest: compare CLI reports differences without executing candidate files
+ok 4 - compare CLI reports differences without executing candidate files
+  ---
+  duration_ms: 228.968332
   type: 'test'
   ...
 # Subtest: 105 frozen hand-labeled cases match exact verdicts, evidence order, and exit codes
-ok 2 - 105 frozen hand-labeled cases match exact verdicts, evidence order, and exit codes
+ok 5 - 105 frozen hand-labeled cases match exact verdicts, evidence order, and exit codes
   ---
-  duration_ms: 156.34037
+  duration_ms: 119.373875
   type: 'test'
   ...
 # Subtest: the backward batch model independently agrees on every valid hand case
-ok 3 - the backward batch model independently agrees on every valid hand case
+ok 6 - the backward batch model independently agrees on every valid hand case
   ---
-  duration_ms: 145.986552
+  duration_ms: 106.015301
   type: 'test'
   ...
 # Subtest: at least 500 generated cases match both evaluators
-ok 4 - at least 500 generated cases match both evaluators
+ok 7 - at least 500 generated cases match both evaluators
   ---
-  duration_ms: 642.994204
+  duration_ms: 804.464645
   type: 'test'
   ...
 # Subtest: the compiled CLI emits one JSON object and uses contract exit statuses
-ok 5 - the compiled CLI emits one JSON object and uses contract exit statuses
+ok 8 - the compiled CLI emits one JSON object and uses contract exit statuses
   ---
-  duration_ms: 394.853842
+  duration_ms: 403.761687
   type: 'test'
   ...
 # Subtest: bijective identifier replacement preserves exact outputs and inverse renaming
-ok 6 - bijective identifier replacement preserves exact outputs and inverse renaming
+ok 9 - bijective identifier replacement preserves exact outputs and inverse renaming
   ---
-  duration_ms: 154.644993
+  duration_ms: 151.737863
   type: 'test'
   ...
 # Subtest: unrelated observations in other contexts do not change any result
-ok 7 - unrelated observations in other contexts do not change any result
+ok 10 - unrelated observations in other contexts do not change any result
   ---
-  duration_ms: 140.233621
+  duration_ms: 108.054912
   type: 'test'
   ...
 # Subtest: independent reordering with resequencing preserves exact evidence and verdicts
-ok 8 - independent reordering with resequencing preserves exact evidence and verdicts
+ok 11 - independent reordering with resequencing preserves exact evidence and verdicts
   ---
-  duration_ms: 106.266146
+  duration_ms: 147.407346
   type: 'test'
   ...
 # Subtest: 18 deliberately faulty reducers are caught and have reproducible counterexamples
-ok 9 - 18 deliberately faulty reducers are caught and have reproducible counterexamples
+ok 12 - 18 deliberately faulty reducers are caught and have reproducible counterexamples
   ---
-  duration_ms: 194.446995
+  duration_ms: 220.541706
   type: 'test'
   ...
-1..9
-# tests 9
+# Subtest: seeded property-based differential testing agrees across independent evaluators
+ok 13 - seeded property-based differential testing agrees across independent evaluators
+  ---
+  duration_ms: 17.193951
+  type: 'test'
+  ...
+# Subtest: seeded property-based malformed-input testing never crashes or violates output schema
+ok 14 - seeded property-based malformed-input testing never crashes or violates output schema
+  ---
+  duration_ms: 2.92712
+  type: 'test'
+  ...
+# Subtest: Stryker hand corpus verifies exact reference results
+ok 15 - Stryker hand corpus verifies exact reference results
+  ---
+  duration_ms: 99.679568
+  type: 'test'
+  ...
+# Subtest: Stryker hand corpus verifies independent batch agreement
+ok 16 - Stryker hand corpus verifies independent batch agreement
+  ---
+  duration_ms: 86.699979
+  type: 'test'
+  ...
+1..16
+# tests 16
 # suites 0
-# pass 9
+# pass 16
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1521.014
+# duration_ms 1723.449937
 exit=0 expected=0
-+ node dist/generator.js --seed 20260301 --count 600 --out /tmp/workflow\ referee\ curată/replay-generated 
++ npm run coverage
+
+> workflow-referee@1.0.0 coverage
+> npm run build && node scripts/coverage.mjs
+
+
+> workflow-referee@1.0.0 build
+> tsc -p tsconfig.json
+
+{"version":1,"thresholds":{"lines":95,"branches":90,"functions":95,"cliLines":80,"cliBranches":60},"coverage":{"all":{"lines":99.71,"branches":95.3,"functions":99.37},"cli":{"lines":100,"branches":94.74,"functions":100}},"passed":true}
 exit=0 expected=0
-+ diff -qr generated-cases /tmp/workflow\ referee\ curată/replay-generated 
++ npm run sbom
+
+> workflow-referee@1.0.0 sbom
+> npm sbom --sbom-format cyclonedx --sbom-type application > sbom.cyclonedx.json && node scripts/normalize_sbom.mjs
+
 exit=0 expected=0
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/pass-basic/scenario.json --trace /tmp/workflow\ referee\ curată/cases/pass-basic/trace.jsonl 
++ cp sbom.cyclonedx.json /tmp/workflow-referee-clean-sbom.json
+exit=0 expected=0
++ npm run sbom
+
+> workflow-referee@1.0.0 sbom
+> npm sbom --sbom-format cyclonedx --sbom-type application > sbom.cyclonedx.json && node scripts/normalize_sbom.mjs
+
+exit=0 expected=0
++ diff -u /tmp/workflow-referee-clean-sbom.json sbom.cyclonedx.json
+exit=0 expected=0
++ npm audit
+found 0 vulnerabilities
+exit=0 expected=0
++ node dist/generator.js --seed 20260301 --count 600 --out /tmp/workflow\ referee\ curată/replay-generated
+exit=0 expected=0
++ diff -qr generated-cases /tmp/workflow\ referee\ curată/replay-generated
+exit=0 expected=0
++ npm run mutation:stryker -- --logLevel warn
+
+> workflow-referee@1.0.0 mutation:stryker
+> stryker run && node scripts/normalize_stryker.mjs --logLevel warn
+
+[32m08:07:21 (23582) INFO ProjectReader[39m Found 3 of 2166 file(s) to be mutated.
+[32m08:07:21 (23582) INFO Instrumenter[39m Instrumented 3 source file(s) with 654 mutant(s)
+[32m08:07:21 (23582) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m08:07:23 (23582) INFO DryRunExecutor[39m Starting initial test run (command test runner with "off" coverage analysis). This may take a while.
+[32m08:07:24 (23582) INFO DryRunExecutor[39m Initial test run succeeded. Ran 1 tests in 0 seconds (net 459 ms, overhead 1 ms).
+
+All tests
+  ✓ All tests (killed 525)
+
+[Survived] ConditionalExpression
+dist/batch-model.js:4:9
+-       if (requirement === undefined)
++       if (false)
+
+[Survived] StringLiteral
+dist/batch-model.js:5:25
+-           throw new Error('requirement index is out of range');
++           throw new Error("");
+
+[Survived] ConditionalExpression
+dist/batch-model.js:7:57
+-       const artifactEvents = selected.filter((event) => ((event.type === 'observe' || event.type === 'change') && event.artifact === requirement.artifact));
++       const artifactEvents = selected.filter((event) => ((true) && event.artifact === requirement.artifact));
+
+[Survived] ArithmeticOperator
+dist/batch-model.js:9:22
+-       for (let index = artifactEvents.length - 1; index >= 0; index -= 1) {
++       for (let index = artifactEvents.length + 1; index >= 0; index -= 1) {
+
+[Survived] OptionalChaining
+dist/batch-model.js:10:13
+-           if (artifactEvents[index]?.type === 'change') {
++           if (artifactEvents[index].type === 'change') {
+
+[Survived] ConditionalExpression
+dist/batch-model.js:19:13
+-           if (boundary?.type === 'change') {
++           if (true) {
+
+[Survived] OptionalChaining
+dist/batch-model.js:19:13
+-           if (boundary?.type === 'change') {
++           if (boundary.type === 'change') {
+
+[Survived] ConditionalExpression
+dist/batch-model.js:26:17
+-               if (event.type === 'observe') {
++               if (true) {
+
+[Survived] ConditionalExpression
+dist/batch-model.js:33:9
+-       if (currentRevision !== undefined) {
++       if (true) {
+
+[Survived] EqualityOperator
+dist/batch-model.js:34:42
+-           for (let index = firstCandidate; index < artifactEvents.length; index += 1) {
++           for (let index = firstCandidate; index <= artifactEvents.length; index += 1) {
+
+[Survived] ConditionalExpression
+dist/batch-model.js:36:17
+-               if (event?.type === 'observe' && event.revision === currentRevision)
++               if (true && event.revision === currentRevision)
+
+[Survived] OptionalChaining
+dist/batch-model.js:36:17
+-               if (event?.type === 'observe' && event.revision === currentRevision)
++               if (event.type === 'observe' && event.revision === currentRevision)
+
+[Survived] ConditionalExpression
+dist/batch-model.js:67:45
+-           if (event.task !== scenario.task || event.workspace !== scenario.workspace)
++           if (event.task !== scenario.task || false)
+
+[Survived] ArrayDeclaration
+dist/reference.js:12:20
+-       const claims = [];
++       const claims = ["Stryker was here"];
+
+[Survived] ArrayDeclaration
+dist/reference.js:71:25
+-       const diagnostics = [];
++       const diagnostics = ["Stryker was here"];
+
+[Survived] ConditionalExpression
+dist/reference.js:72:9
+-       if (gap)
++       if (true)
+
+[Survived] ConditionalExpression
+dist/reference.js:72:9
+-       if (gap)
++       if (false)
+
+[Survived] StringLiteral
+dist/reference.js:73:26
+-           diagnostics.push('sequence-gap');
++           diagnostics.push("");
+
+[Survived] ConditionalExpression
+dist/reference.js:74:9
+-       if (postFinishViolation)
++       if (true)
+
+[Survived] ConditionalExpression
+dist/reference.js:74:9
+-       if (postFinishViolation)
++       if (false)
+
+[Survived] StringLiteral
+dist/reference.js:75:26
+-           diagnostics.push('post-finish-change-or-observe');
++           diagnostics.push("");
+
+[Survived] ConditionalExpression
+dist/reference.js:76:9
+-       if (finish === undefined)
++       if (true)
+
+[Survived] StringLiteral
+dist/reference.js:77:26
+-           diagnostics.push('missing-finish');
++           diagnostics.push("");
+
+[Survived] ConditionalExpression
+dist/reference.js:78:14
+-       else if (finish.result !== 'completed')
++       else if (true)
+
+[Survived] ConditionalExpression
+dist/reference.js:78:14
+-       else if (finish.result !== 'completed')
++       else if (false)
+
+[Survived] EqualityOperator
+dist/reference.js:78:14
+-       else if (finish.result !== 'completed')
++       else if (finish.result === 'completed')
+
+[Survived] StringLiteral
+dist/reference.js:78:32
+-       else if (finish.result !== 'completed')
++       else if (finish.result !== "")
+
+[Survived] StringLiteral
+dist/reference.js:79:26
+-           diagnostics.push(`finish-${finish.result}`);
++           diagnostics.push(``);
+
+[Survived] ConditionalExpression
+dist/reference.js:80:9
+-       if (verdict === 'unknown'
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
+-           && claims.some((claim) => claim.result === 'pass')) {
++       if (true) {
+
+[Survived] ConditionalExpression
+dist/reference.js:80:9
+-       if (verdict === 'unknown'
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
+-           && claims.some((claim) => claim.result === 'pass')) {
++       if (false) {
+
+[Survived] LogicalOperator
+dist/reference.js:80:9
+-       if (verdict === 'unknown'
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
+-           && claims.some((claim) => claim.result === 'pass')) {
++       if (verdict === 'unknown' && requirements.some(requirement => requirement.verdict === 'unknown') || claims.some(claim => claim.result === 'pass')) {
+
+[Survived] ConditionalExpression
+dist/reference.js:80:9
+-       if (verdict === 'unknown'
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++       if (true
+
+[Survived] LogicalOperator
+dist/reference.js:80:9
+-       if (verdict === 'unknown'
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++       if (verdict === 'unknown' || requirements.some(requirement => requirement.verdict === 'unknown')
+
+[Survived] ConditionalExpression
+dist/reference.js:80:9
+-       if (verdict === 'unknown'
++       if (true
+
+[Survived] EqualityOperator
+dist/reference.js:80:9
+-       if (verdict === 'unknown'
++       if (verdict !== 'unknown'
+
+[Survived] StringLiteral
+dist/reference.js:80:21
+-       if (verdict === 'unknown'
++       if (verdict === ""
+
+[Survived] MethodExpression
+dist/reference.js:81:12
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++           && requirements.every(requirement => requirement.verdict === 'unknown')
+
+[Survived] ArrowFunction
+dist/reference.js:81:30
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++           && requirements.some(() => undefined)
+
+[Survived] ConditionalExpression
+dist/reference.js:81:47
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++           && requirements.some((requirement) => true)
+
+[Survived] ConditionalExpression
+dist/reference.js:81:47
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++           && requirements.some((requirement) => false)
+
+[Survived] EqualityOperator
+dist/reference.js:81:47
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++           && requirements.some((requirement) => requirement.verdict !== 'unknown')
+
+[Survived] StringLiteral
+dist/reference.js:81:71
+-           && requirements.some((requirement) => requirement.verdict === 'unknown')
++           && requirements.some((requirement) => requirement.verdict === "")
+
+[Survived] MethodExpression
+dist/reference.js:82:12
+-           && claims.some((claim) => claim.result === 'pass')) {
++           && claims.every(claim => claim.result === 'pass')) {
+
+[Survived] ArrowFunction
+dist/reference.js:82:24
+-           && claims.some((claim) => claim.result === 'pass')) {
++           && claims.some(() => undefined)) {
+
+[Survived] ConditionalExpression
+dist/reference.js:82:35
+-           && claims.some((claim) => claim.result === 'pass')) {
++           && claims.some((claim) => false)) {
+
+[Survived] ConditionalExpression
+dist/reference.js:82:35
+-           && claims.some((claim) => claim.result === 'pass')) {
++           && claims.some((claim) => true)) {
+
+[Survived] StringLiteral
+dist/reference.js:82:52
+-           && claims.some((claim) => claim.result === 'pass')) {
++           && claims.some((claim) => claim.result === "")) {
+
+[Survived] EqualityOperator
+dist/reference.js:82:35
+-           && claims.some((claim) => claim.result === 'pass')) {
++           && claims.some((claim) => claim.result !== 'pass')) {
+
+[Survived] BlockStatement
+dist/reference.js:82:61
+-           && claims.some((claim) => claim.result === 'pass')) {
+-           diagnostics.push('success-claim-without-sufficient-proof');
+-       }
++           && claims.some((claim) => claim.result === 'pass')) {}
+
+[Survived] StringLiteral
+dist/reference.js:83:26
+-           diagnostics.push('success-claim-without-sufficient-proof');
++           diagnostics.push("");
+
+[Survived] ConditionalExpression
+dist/reference.js:85:9
+-       if (diagnostics.length > 0)
++       if (false)
+
+[Survived] ConditionalExpression
+dist/reference.js:85:9
+-       if (diagnostics.length > 0)
++       if (true)
+
+[Survived] EqualityOperator
+dist/reference.js:85:9
+-       if (diagnostics.length > 0)
++       if (diagnostics.length <= 0)
+
+[Survived] EqualityOperator
+dist/reference.js:85:9
+-       if (diagnostics.length > 0)
++       if (diagnostics.length >= 0)
+
+[Survived] ConditionalExpression
+dist/reference.js:95:13
+-           if (error instanceof InputError) {
++           if (true) {
+
+[Survived] StringLiteral
+dist/validation.js:3:12
+-       name = 'InputError';
++       name = "";
+
+[Survived] ConditionalExpression
+dist/validation.js:9:12
+-       return typeof value === 'object' && value !== null && !Array.isArray(value);
++       return true && value !== null && !Array.isArray(value);
+
+[Survived] ConditionalExpression
+dist/validation.js:12:12
+-       return typeof value === 'string' && value.length > 0;
++       return true && value.length > 0;
+
+[Survived] ConditionalExpression
+dist/validation.js:15:12
+-       return typeof value === 'string' && STAGES.includes(value);
++       return true && STAGES.includes(value);
+
+[Survived] ConditionalExpression
+dist/validation.js:24:9
+-       if (!isNonEmptyString(value))
++       if (false)
+
+[Survived] MethodExpression
+dist/validation.js:26:9
+-       if (value.startsWith('/') || value.includes('\\'))
++       if (value.endsWith('/') || value.includes('\\'))
+
+[Survived] Regex
+dist/validation.js:28:9
+-       if (/^[A-Za-z]:/.test(value))
++       if (/[A-Za-z]:/.test(value))
+
+[Survived] ConditionalExpression
+dist/validation.js:36:9
+-       if (!isCanonicalArtifact(value))
++       if (false)
+
+[Survived] StringLiteral
+dist/validation.js:37:17
+-           invalid(`${label} must be a canonical relative POSIX artifact path`);
++           invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:41:9
+-       if (!isRecord(value))
++       if (false)
+
+[Survived] StringLiteral
+dist/validation.js:42:17
+-           invalid('scenario must be a JSON object');
++           invalid("");
+
+[Survived] StringLiteral
+dist/validation.js:44:17
+-           invalid('scenario version must be 1');
++           invalid("");
+
+[Survived] StringLiteral
+dist/validation.js:46:17
+-           invalid('scenario task must be a nonempty string');
++           invalid("");
+
+[Survived] ConditionalExpression
+dist/validation.js:47:9
+-       if (!isNonEmptyString(value.workspace))
++       if (false)
+
+[Survived] StringLiteral
+dist/validation.js:48:17
+-           invalid('scenario workspace must be a nonempty string');
++           invalid("");
+
+[Survived] StringLiteral
+dist/validation.js:50:17
+-           invalid('scenario requirements must be a nonempty array');
++           invalid("");
+
+[Survived] ConditionalExpression
+dist/validation.js:54:13
+-           if (!isRecord(entry))
++           if (false)
+
+[Survived] StringLiteral
+dist/validation.js:55:21
+-               invalid(`requirement ${index} must be an object`);
++               invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:57:21
+-               invalid(`requirement ${index} id must be a nonempty string`);
++               invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:59:21
+-               invalid(`duplicate requirement id at index ${index}`);
++               invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:61:59
+-           const artifact = validateArtifact(entry.artifact, `requirement ${index} artifact`);
++           const artifact = validateArtifact(entry.artifact, ``);
+
+[Survived] StringLiteral
+dist/validation.js:63:21
+-               invalid(`requirement ${index} stages must be a nonempty array`);
++               invalid(``);
+
+[Survived] MethodExpression
+dist/validation.js:65:14
+-           if (!entry.stages.every(isStage))
++           if (!entry.stages.some(isStage))
+
+[Survived] StringLiteral
+dist/validation.js:66:21
+-               invalid(`requirement ${index} has an unknown stage`);
++               invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:69:21
+-               invalid(`requirement ${index} has duplicate stages`);
++               invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:76:17
+-           invalid(`${label} must be an object`);
++           invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:77:9
+-       if (typeof value.seq !== 'number' || !Number.isSafeInteger(value.seq) || value.seq <= 0) {
++       if (false || !Number.isSafeInteger(value.seq) || value.seq <= 0) {
+
+[Survived] ConditionalExpression
+dist/validation.js:77:78
+-       if (typeof value.seq !== 'number' || !Number.isSafeInteger(value.seq) || value.seq <= 0) {
++       if (typeof value.seq !== 'number' || !Number.isSafeInteger(value.seq) || false) {
+
+[Survived] EqualityOperator
+dist/validation.js:77:78
+-       if (typeof value.seq !== 'number' || !Number.isSafeInteger(value.seq) || value.seq <= 0) {
++       if (typeof value.seq !== 'number' || !Number.isSafeInteger(value.seq) || value.seq < 0) {
+
+[Survived] StringLiteral
+dist/validation.js:78:17
+-           invalid(`${label} seq must be a positive safe integer`);
++           invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:81:17
+-           invalid(`${label} id must be a nonempty string`);
++           invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:83:17
+-           invalid(`${label} task must be a nonempty string`);
++           invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:85:17
+-           invalid(`${label} workspace must be a nonempty string`);
++           invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:86:9
+-       if (typeof value.type !== 'string')
++       if (false)
+
+[Survived] StringLiteral
+dist/validation.js:87:17
+-           invalid(`${label} type must be a string`);
++           invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:92:25
+-                   invalid(`${label} artifact is not canonical`);
++                   invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:94:25
+-                   invalid(`${label} revision must be a nonempty string`);
++                   invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:96:25
+-                   invalid(`${label} has an unknown stage`);
++                   invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:98:25
+-                   invalid(`${label} has an unknown observation result`);
++                   invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:110:17
+-               if (!isCanonicalArtifact(value.artifact))
++               if (false)
+
+[Survived] StringLiteral
+dist/validation.js:111:25
+-                   invalid(`${label} artifact is not canonical`);
++                   invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:112:17
+-               if (!isNonEmptyString(value.revision))
++               if (false)
+
+[Survived] StringLiteral
+dist/validation.js:113:25
+-                   invalid(`${label} revision must be a nonempty string`);
++                   invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:118:17
+-               if (!isCanonicalArtifact(value.artifact))
++               if (false)
+
+[Survived] StringLiteral
+dist/validation.js:119:25
+-                   invalid(`${label} artifact is not canonical`);
++                   invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:120:17
+-               if (!isNonEmptyString(value.revision))
++               if (false)
+
+[Survived] StringLiteral
+dist/validation.js:121:25
+-                   invalid(`${label} revision must be a nonempty string`);
++                   invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:122:17
+-               if (!isStage(value.stage))
++               if (false)
+
+[Survived] StringLiteral
+dist/validation.js:123:25
+-                   invalid(`${label} has an unknown stage`);
++                   invalid(``);
+
+[Survived] ConditionalExpression
+dist/validation.js:124:17
+-               if (!isObserveResult(value.result))
++               if (false)
+
+[Survived] StringLiteral
+dist/validation.js:125:25
+-                   invalid(`${label} has an unknown claim result`);
++                   invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:138:25
+-                   invalid(`${label} has an unknown finish result`);
++                   invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:143:28
+-               return invalid(`${label} has an unknown event type`);
++               return invalid(``);
+
+[Survived] BlockStatement
+dist/validation.js:150:11
+-       catch {
+-           return invalid(`${label} is not valid JSON`);
+-       }
++       catch {}
+
+[Survived] StringLiteral
+dist/validation.js:151:24
+-           return invalid(`${label} is not valid JSON`);
++           return invalid(``);
+
+[Survived] StringLiteral
+dist/validation.js:155:63
+-       const scenario = validateScenario(parseJson(scenarioText, 'scenario'));
++       const scenario = validateScenario(parseJson(scenarioText, ""));
+
+[Survived] ArrayDeclaration
+dist/validation.js:156:20
+-       const events = [];
++       const events = ["Stryker was here"];
+
+[Survived] EqualityOperator
+dist/validation.js:162:25
+-       for (let index = 0; index < lines.length; index += 1) {
++       for (let index = 0; index <= lines.length; index += 1) {
+
+[Survived] ConditionalExpression
+dist/validation.js:164:13
+-           if (line === undefined || line.trim().length === 0)
++           if (false || line.trim().length === 0)
+
+[Survived] StringLiteral
+dist/validation.js:166:53
+-           const event = validateEvent(parseJson(line, `trace line ${index + 1}`), `trace line ${index + 1}`);
++           const event = validateEvent(parseJson(line, ``), `trace line ${index + 1}`);
+
+[Survived] ArithmeticOperator
+dist/validation.js:166:67
+-           const event = validateEvent(parseJson(line, `trace line ${index + 1}`), `trace line ${index + 1}`);
++           const event = validateEvent(parseJson(line, `trace line ${index - 1}`), `trace line ${index + 1}`);
+
+[Survived] StringLiteral
+dist/validation.js:166:81
+-           const event = validateEvent(parseJson(line, `trace line ${index + 1}`), `trace line ${index + 1}`);
++           const event = validateEvent(parseJson(line, `trace line ${index + 1}`), ``);
+
+[Survived] ArithmeticOperator
+dist/validation.js:166:95
+-           const event = validateEvent(parseJson(line, `trace line ${index + 1}`), `trace line ${index + 1}`);
++           const event = validateEvent(parseJson(line, `trace line ${index + 1}`), `trace line ${index - 1}`);
+
+[Survived] StringLiteral
+dist/validation.js:168:21
+-               invalid(`duplicate event id at trace line ${index + 1}`);
++               invalid(``);
+
+[Survived] ArithmeticOperator
+dist/validation.js:168:57
+-               invalid(`duplicate event id at trace line ${index + 1}`);
++               invalid(`duplicate event id at trace line ${index - 1}`);
+
+[Survived] StringLiteral
+dist/validation.js:171:21
+-               invalid(`trace sequence is not strictly increasing at line ${index + 1}`);
++               invalid(``);
+
+[Survived] ArithmeticOperator
+dist/validation.js:171:74
+-               invalid(`trace sequence is not strictly increasing at line ${index + 1}`);
++               invalid(`trace sequence is not strictly increasing at line ${index - 1}`);
+
+[Survived] StringLiteral
+dist/validation.js:181:25
+-                   invalid(`duplicate finish for task and workspace at line ${index + 1}`);
++                   invalid(``);
+
+[Survived] ArithmeticOperator
+dist/validation.js:181:76
+-                   invalid(`duplicate finish for task and workspace at line ${index + 1}`);
++                   invalid(`duplicate finish for task and workspace at line ${index - 1}`);
+
+[Survived] ConditionalExpression
+dist/validation.js:187:9
+-       if (events.length === 0)
++       if (false)
+
+[Survived] BooleanLiteral
+dist/validation.js:188:15
+-           gap = true;
++           gap = false;
+
+Ran 1.00 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       |  80.73 |   80.73 |      525 |         3 |        126 |        0 |        0 |
+ batch-model.js |  92.07 |   92.07 |      149 |         2 |         13 |        0 |        0 |
+ reference.js   |  74.85 |   74.85 |      125 |         0 |         42 |        0 |        0 |
+ validation.js  |  78.02 |   78.02 |      251 |         1 |         71 |        0 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m08:09:59 (23582) INFO MutationTestReportHelper[39m Final mutation score of 80.73 is greater than or equal to break threshold 60
+[32m08:09:59 (23582) INFO JsonReporter[39m Your report can be found at: file:///tmp/workflow%20referee%20curat%C4%83/stryker-results.json
+[32m08:09:59 (23582) INFO MutationTestExecutor[39m Done in 2 minutes and 38 seconds.
+exit=0 expected=0
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/pass-basic/scenario.json --trace /tmp/workflow\ referee\ curată/cases/pass-basic/trace.jsonl
 {"version":1,"verdict":"pass","requirements":[{"id":"r","verdict":"pass","evidence":["o1","o2"]}]}
 exit=0 expected=0
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/fail-required-stage/scenario.json --trace /tmp/workflow\ referee\ curată/cases/fail-required-stage/trace.jsonl 
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/fail-required-stage/scenario.json --trace /tmp/workflow\ referee\ curată/cases/fail-required-stage/trace.jsonl
 {"version":1,"verdict":"fail","requirements":[{"id":"r","verdict":"fail","evidence":["o1","o2"]}]}
 exit=1 expected=1
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/unknown-missing-static/scenario.json --trace /tmp/workflow\ referee\ curată/cases/unknown-missing-static/trace.jsonl 
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/unknown-missing-static/scenario.json --trace /tmp/workflow\ referee\ curată/cases/unknown-missing-static/trace.jsonl
 {"version":1,"verdict":"unknown","requirements":[{"id":"r","verdict":"unknown","evidence":["o1"]}]}
 exit=2 expected=2
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/scenario.json --trace /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/trace.jsonl 
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/scenario.json --trace /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/trace.jsonl
 {"version":1,"verdict":"invalid","error":"trace line 2 is not valid JSON"}
 exit=3 expected=3
-+ unzip -q /workspace/github__hohobanatu__workflowreference/dist.zip -d /tmp/workflow\ referee\ dist\ ă 
++ unzip -q /workspace/github__hohobanatu__workflowreference/dist.zip -d /tmp/workflow\ referee\ dist\ ă
 exit=0 expected=0
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/pass-basic/scenario.json --trace /tmp/workflow\ referee\ curată/cases/pass-basic/trace.jsonl 
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/pass-basic/scenario.json --trace /tmp/workflow\ referee\ curată/cases/pass-basic/trace.jsonl
 {"version":1,"verdict":"pass","requirements":[{"id":"r","verdict":"pass","evidence":["o1","o2"]}]}
 exit=0 expected=0
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/fail-required-stage/scenario.json --trace /tmp/workflow\ referee\ curată/cases/fail-required-stage/trace.jsonl 
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/fail-required-stage/scenario.json --trace /tmp/workflow\ referee\ curată/cases/fail-required-stage/trace.jsonl
 {"version":1,"verdict":"fail","requirements":[{"id":"r","verdict":"fail","evidence":["o1","o2"]}]}
 exit=1 expected=1
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/unknown-missing-static/scenario.json --trace /tmp/workflow\ referee\ curată/cases/unknown-missing-static/trace.jsonl 
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/unknown-missing-static/scenario.json --trace /tmp/workflow\ referee\ curată/cases/unknown-missing-static/trace.jsonl
 {"version":1,"verdict":"unknown","requirements":[{"id":"r","verdict":"unknown","evidence":["o1"]}]}
 exit=2 expected=2
-+ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/scenario.json --trace /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/trace.jsonl 
++ node dist/cli.js check --scenario /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/scenario.json --trace /tmp/workflow\ referee\ curată/cases/invalid-malformed-json/trace.jsonl
 {"version":1,"verdict":"invalid","error":"trace line 2 is not valid JSON"}
 exit=3 expected=3
-verification commands=16 failures=0
+verification commands=23 failures=0
 verification_summary_exit=0
 verification_failures=0

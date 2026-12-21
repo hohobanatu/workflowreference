@@ -51,6 +51,18 @@ const mutation = JSON.parse(readFileSync('mutation-results.json', 'utf8'));
 const comparison = JSON.parse(readFileSync('comparison.json', 'utf8'));
 const generatedComparison = JSON.parse(readFileSync('generated-comparison.json', 'utf8'));
 const manifest = JSON.parse(readFileSync('generated-cases/manifest.json', 'utf8'));
+const coverage = JSON.parse(readFileSync('coverage-summary.json', 'utf8'));
+const stryker = JSON.parse(readFileSync('stryker-results.json', 'utf8'));
+const sbom = JSON.parse(readFileSync('sbom.cyclonedx.json', 'utf8'));
+const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
+const strykerCounts = { Killed: 0, Survived: 0, Timeout: 0 };
+for (const file of Object.values(stryker.files)) {
+  for (const mutant of file.mutants) {
+    if (Object.hasOwn(strykerCounts, mutant.status)) strykerCounts[mutant.status] += 1;
+  }
+}
+const strykerTotal = Object.values(strykerCounts).reduce((total, count) => total + count, 0);
+const strykerScore = strykerTotal === 0 ? 0 : Number((((strykerCounts.Killed + strykerCounts.Timeout) / strykerTotal) * 100).toFixed(2));
 const verificationPath = resolve('verification-summary.json');
 const results = {
   version: 1,
@@ -67,6 +79,26 @@ const results = {
     mutantCount: mutation.mutantCount,
     caught: mutation.faults.filter((fault) => fault.caught).length,
     survivors: mutation.survivors,
+  },
+  qualityGates: {
+    coverage,
+    stryker: {
+      score: strykerScore,
+      total: strykerTotal,
+      ...strykerCounts,
+      thresholds: stryker.thresholds,
+    },
+    sbom: {
+      bomFormat: sbom.bomFormat,
+      specVersion: sbom.specVersion,
+      components: sbom.components.length,
+    },
+  },
+  tooling: {
+    node: packageJson.engines.node,
+    typescript: packageJson.devDependencies.typescript,
+    fastCheck: packageJson.devDependencies['fast-check'],
+    stryker: packageJson.devDependencies['@stryker-mutator/core'],
   },
   comparisons: {
     hand: comparison.summary,

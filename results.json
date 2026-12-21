@@ -40,6 +40,54 @@
     "caught": 18,
     "survivors": []
   },
+  "qualityGates": {
+    "coverage": {
+      "version": 1,
+      "thresholds": {
+        "lines": 95,
+        "branches": 90,
+        "functions": 95,
+        "cliLines": 80,
+        "cliBranches": 60
+      },
+      "coverage": {
+        "all": {
+          "lines": 99.71,
+          "branches": 95.3,
+          "functions": 99.37
+        },
+        "cli": {
+          "lines": 100,
+          "branches": 94.74,
+          "functions": 100
+        }
+      },
+      "passed": true
+    },
+    "stryker": {
+      "score": 80.73,
+      "total": 654,
+      "Killed": 525,
+      "Survived": 126,
+      "Timeout": 3,
+      "thresholds": {
+        "high": 80,
+        "low": 60,
+        "break": 60
+      }
+    },
+    "sbom": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.5",
+      "components": 173
+    }
+  },
+  "tooling": {
+    "node": ">=22",
+    "typescript": "7.1.2",
+    "fastCheck": "4.11.1",
+    "stryker": "9.6.1"
+  },
   "comparisons": {
     "hand": {
       "total": 105,
@@ -99,6 +147,42 @@
         "passed": true
       },
       {
+        "command": "npm run coverage",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm run sbom",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "cp sbom.cyclonedx.json /tmp/workflow-referee-clean-sbom.json",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm run sbom",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "diff -u /tmp/workflow-referee-clean-sbom.json sbom.cyclonedx.json",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm audit",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
         "command": "node dist/generator.js --seed 20260301 --count 600 --out /tmp/workflow referee curată/replay-generated",
         "expectedExit": 0,
         "actualExit": 0,
@@ -106,6 +190,12 @@
       },
       {
         "command": "diff -qr generated-cases /tmp/workflow referee curată/replay-generated",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "passed": true
+      },
+      {
+        "command": "npm run mutation:stryker -- --logLevel warn",
         "expectedExit": 0,
         "actualExit": 0,
         "passed": true

@@ -1,0 +1,32 @@
+{
+  "ignorePatterns": [
+    "generated-cases",
+    "*.zip",
+    "counterexamples",
+    "coverage.log",
+    "reports",
+    ".stryker-tmp",
+    "tsconfig.json"
+  ],
+  "mutate": [
+    "dist/reference.js",
+    "dist/validation.js",
+    "dist/batch-model.js"
+  ],
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "node --test test/stryker.test.mjs"
+  },
+  "coverageAnalysis": "off",
+  "reporters": ["clear-text", "json"],
+  "jsonReporter": {
+    "fileName": "stryker-results.json"
+  },
+  "thresholds": {
+    "high": 80,
+    "low": 60,
+    "break": 60
+  },
+  "timeoutMS": 10000,
+  "concurrency": 2
+}

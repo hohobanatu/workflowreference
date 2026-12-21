@@ -13,10 +13,24 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
     "generate": "node dist/generator.js",
-    "compare": "node dist/compare.js"
+    "compare": "node dist/compare.js",
+    "test:stryker": "node --test test/stryker.test.mjs",
+    "mutation:stryker": "stryker run && node scripts/normalize_stryker.mjs",
+    "coverage": "npm run build && node scripts/coverage.mjs",
+    "sbom": "npm sbom --sbom-format cyclonedx --sbom-type application > sbom.cyclonedx.json && node scripts/normalize_sbom.mjs",
+    "artifacts:check": "node scripts/check_artifacts.mjs",
+    "ci": "npm run typecheck && npm run build && npm test && npm run coverage && npm run artifacts:check"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
-    "typescript": "^5.7.2"
+    "@stryker-mutator/core": "9.6.1",
+    "@types/node": "^22.20.8",
+    "fast-check": "4.11.1",
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.20",
+    "qs": "6.17.2",
+    "semver": "7.8.6",
+    "@inquirer/prompts": "7.10.1"
   }
 }

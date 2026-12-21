@@ -33,6 +33,42 @@
       "passed": true
     },
     {
+      "command": "npm run coverage",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
+      "command": "npm run sbom",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
+      "command": "cp sbom.cyclonedx.json /tmp/workflow-referee-clean-sbom.json",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
+      "command": "npm run sbom",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
+      "command": "diff -u /tmp/workflow-referee-clean-sbom.json sbom.cyclonedx.json",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
+      "command": "npm audit",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
       "command": "node dist/generator.js --seed 20260301 --count 600 --out /tmp/workflow referee curată/replay-generated",
       "expectedExit": 0,
       "actualExit": 0,
@@ -40,6 +76,12 @@
     },
     {
       "command": "diff -qr generated-cases /tmp/workflow referee curată/replay-generated",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "passed": true
+    },
+    {
+      "command": "npm run mutation:stryker -- --logLevel warn",
       "expectedExit": 0,
       "actualExit": 0,
       "passed": true

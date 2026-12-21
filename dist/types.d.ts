@@ -1,4 +1,4 @@
-export declare const STAGES: readonly ["static", "export", "install", "launch", "smoke", "signature", "tests"];
+export declare const STAGES: readonly ['static', 'export', 'install', 'launch', 'smoke', 'signature', 'tests'];
 export type Stage = (typeof STAGES)[number];
 export type ObserveResult = 'pass' | 'fail' | 'unknown';
 export type FinishResult = 'completed' | 'blocked' | 'cancelled';

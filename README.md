@@ -81,6 +81,19 @@ The tests check exact requirement ids, verdicts, evidence ids/order, and exit co
 - real compiled-CLI output and exit statuses;
 - 18 deliberately faulty local reducers. `mutation-results.json` lists every catching case and `counterexamples/` contains a shortest caught reproduction for each mutant. The current result is 18 caught and 0 survivors.
 
+## CI, property testing, mutation, and supply chain
+
+- `.github/workflows/ci.yml` runs fresh `npm ci`, typecheck, build, all tests, coverage thresholds, npm audit, SBOM reproducibility, artifact checks, deterministic-generation diff, and a tracked-file cleanliness check. A separate job runs Stryker and uploads its report.
+- `.github/dependabot.yml` schedules npm and GitHub Actions updates. Dependency PRs must pass the same CI and mutation jobs; major upgrades require an explicit compatibility review.
+- `test/property.test.mjs` uses Fast-check 4.11.1 with fixed seeds and 100 runs per property. It checks reference/batch differential behavior on generated valid streams and schema/exit-code robustness on arbitrary malformed traces. Fast-check provides deterministic replay and counterexample shrinking; the frozen hand-labeled corpus remains authoritative.
+- `npm run coverage` writes `coverage.log` and `coverage-summary.json`. Thresholds are 95% lines, 90% branches, and 95% functions overall, plus 80% lines and 60% branches for the CLI. The verified run is above all thresholds.
+- `npm run mutation:stryker` runs Stryker 9.6.1 against compiled JavaScript with a fast dedicated test target. The checked-in `stryker-results.json` records the actual baseline: **80.73% mutation score, 525 killed, 126 survived, and 3 timeouts**. The CI regression threshold is 60%; survivors are not hidden. The separate hand-written suite still reports 18/18 caught and 0 survivors.
+- `npm run sbom` creates `sbom.cyclonedx.json` with npm's CycloneDX output, removes random serial/timestamp fields, and sorts components. Repeated generation is byte-identical. `npm run artifacts:check` verifies checksums, required archive entries, SBOM structure, coverage status, and forbidden archive content.
+
+### Upgrade policy
+
+The runtime contract remains Node.js `>=22`. Fast-check 4 and Node 22 type definitions are intentional compatibility choices; Fast-check 5 requires Node 22.12 and Node 26 types are deferred. TypeScript is upgraded to 7.1.2 with explicit Node types. Stryker uses the compiled-JavaScript target and excludes `tsconfig.json` from its sandbox because Stryker 9 calls a compiler API removed by TypeScript 7. Secure overrides pin `minimatch`, `qs`, `semver`, and Node-compatible prompts; `npm audit` is clean. Dependabot updates must not bypass these compatibility checks.
+
 ## Compare produced outputs
 
 The comparator only reads JSON files. It never imports, evaluates, or dynamically loads candidate code.
@@ -102,12 +115,13 @@ Let `E` be the number of events, `R` the number of requirements, and `K` the tot
 
 - `source.zip`: source, tests, fixtures, generator, lockfile, license, and documentation.
 - `dist.zip`: compiled ESM `dist/` plus `package.json` for Node's module handling.
-- `evidence.zip`: frozen and generated corpora, mutation/counterexample evidence, comparison output, and verification records.
+- `evidence.zip`: frozen and generated corpora, mutation/counterexample and Stryker evidence, comparison output, SBOM, coverage summary, and verification records.
 - `results.json`: actual test and corpus summary.
 - `verification.log`: exact verification commands and their output.
+- `sbom.cyclonedx.json`, `coverage-summary.json`, and `stryker-results.json`: reproducible supply-chain and quality-gate evidence.
 - `SHA256SUMS`: SHA-256 hashes of the delivered archives and reports.
 
-For a clean source replay, extract `source.zip` into a directory whose path contains spaces and Unicode, then run `npm ci`, `npm run typecheck`, `npm run build`, and `npm test` there. The compiled archive can be replayed independently with `node dist/cli.js check ...` from its extraction directory.
+For a clean source replay, extract `source.zip` into a directory whose path contains spaces and Unicode, then run `npm ci`, `npm run typecheck`, `npm run build`, `npm test`, `npm run coverage`, `npm run sbom`, and `npm run mutation:stryker` there. Run `npm run artifacts:check` in the complete repository to validate the delivered archives and checksum manifest. The compiled archive can be replayed independently with `node dist/cli.js check ...` from its extraction directory.
 
 ## Known limits
 

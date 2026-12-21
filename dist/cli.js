@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { TextDecoder } from 'node:util';
+import { pathToFileURL } from 'node:url';
 import { checkTexts } from './reference.js';
 function readUtf8(path) {
     return new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(path));
@@ -44,4 +45,7 @@ export function main(args = process.argv.slice(2)) {
     process.stdout.write(`${JSON.stringify(result.output)}\n`);
     return result.exitCode;
 }
-process.exitCode = main();
+const invoked = process.argv[1];
+if (invoked !== undefined && import.meta.url === pathToFileURL(invoked).href) {
+    process.exitCode = main();
+}
