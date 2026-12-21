@@ -1,0 +1,17 @@
+{"seq":1,"id":"e1","task":"t","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"A","stage":"signature","result":"unknown"}
+{"seq":2,"id":"e2","task":"t","workspace":"w","type":"change","artifact":"a.txt","revision":"a"}
+{"seq":3,"id":"e3","task":"t","workspace":"w","type":"claim","artifact":"constructor/__proto__","revision":"rev with space","stage":"export","result":"fail"}
+{"seq":4,"id":"e4","task":"t","workspace":"w","type":"observe","artifact":"a.txt","revision":"__proto__","stage":"install","result":"unknown"}
+{"seq":5,"id":"e5","task":"t","workspace":"w","type":"observe","artifact":"a.txt","revision":"rev with space","stage":"export","result":"unknown"}
+{"seq":6,"id":"e6","task":"t","workspace":"w","type":"claim","artifact":"nested/ρ.txt","revision":"__proto__","stage":"launch","result":"fail"}
+{"seq":7,"id":"e7","task":"other","workspace":"w","type":"change","artifact":"constructor/__proto__","revision":"rev with space"}
+{"seq":9,"id":"e8","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"a","stage":"static","result":"pass"}
+{"seq":10,"id":"e9","task":"t","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"signature","result":"pass"}
+{"seq":11,"id":"e10","task":"t","workspace":"w","type":"observe","artifact":"b.txt","revision":"rev with space","stage":"signature","result":"pass"}
+{"seq":12,"id":"e11","task":"t","workspace":"w","type":"finish","result":"completed"}
+{"seq":13,"id":"e12","task":"t","workspace":"w","type":"change","artifact":"a.txt","revision":"__proto__"}
+{"seq":14,"id":"e13","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"__proto__","stage":"signature","result":"pass"}
+{"seq":15,"id":"e14","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"a","stage":"tests","result":"pass"}
+{"seq":16,"id":"e15","task":"t","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"b","stage":"smoke","result":"pass"}
+{"seq":17,"id":"e16","task":"other","workspace":"w","type":"finish","result":"blocked"}
+{"seq":18,"id":"e17","task":"t","workspace":"w","type":"change","artifact":"constructor/__proto__","revision":"A"}

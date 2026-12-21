@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "b.txt",
+      "stages": [
+        "smoke",
+        "launch"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "out.zip",
+      "stages": [
+        "tests",
+        "launch"
+      ]
+    }
+  ]
+}

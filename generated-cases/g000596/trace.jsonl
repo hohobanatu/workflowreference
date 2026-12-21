@@ -1,0 +1,8 @@
+{"seq":1,"id":"p3","task":"t","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"install","result":"pass"}
+{"seq":2,"id":"p5","task":"t","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"b","stage":"smoke","result":"pass"}
+{"seq":3,"id":"p6","task":"t","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"b","stage":"tests","result":"pass"}
+{"seq":4,"id":"p1","task":"t","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"static","result":"pass"}
+{"seq":5,"id":"p4","task":"t","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"smoke","result":"pass"}
+{"seq":6,"id":"p7","task":"t","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"b","stage":"signature","result":"pass"}
+{"seq":7,"id":"p2","task":"t","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"tests","result":"pass"}
+{"seq":8,"id":"passing-finish","task":"t","workspace":"other","type":"finish","result":"completed"}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "a.txt",
+      "stages": [
+        "export",
+        "smoke",
+        "install",
+        "tests"
+      ]
+    }
+  ]
+}

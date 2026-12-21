@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "launch"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "dir with spaces/fișier final.txt",
+      "stages": [
+        "static",
+        "smoke",
+        "launch"
+      ]
+    }
+  ]
+}

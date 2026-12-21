@@ -1,0 +1,15 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"constructor","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"rev with space","stage":"smoke","result":"pass"}
+{"seq":2,"id":"e2","task":"t","workspace":"constructor","type":"claim","artifact":"dir with spaces/fișier final.txt","revision":"A","stage":"launch","result":"fail"}
+{"seq":3,"id":"e3","task":"__proto__","workspace":"constructor","type":"change","artifact":"a.txt","revision":"a"}
+{"seq":4,"id":"e4","task":"__proto__","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"rev with space","stage":"static","result":"unknown"}
+{"seq":5,"id":"e5","task":"__proto__","workspace":"constructor","type":"finish","result":"completed"}
+{"seq":6,"id":"e6","task":"__proto__","workspace":"constructor","type":"change","artifact":"b.txt","revision":"__proto__"}
+{"seq":7,"id":"e7","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"__proto__","stage":"install","result":"pass"}
+{"seq":8,"id":"e8","task":"__proto__","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"__proto__","stage":"smoke","result":"fail"}
+{"seq":9,"id":"e9","task":"__proto__","workspace":"constructor","type":"claim","artifact":"b.txt","revision":"rev with space","stage":"smoke","result":"unknown"}
+{"seq":10,"id":"e10","task":"__proto__","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"A","stage":"signature","result":"pass"}
+{"seq":11,"id":"e11","task":"__proto__","workspace":"constructor","type":"claim","artifact":"nested/ρ.txt","revision":"A","stage":"install","result":"fail"}
+{"seq":13,"id":"e12","task":"__proto__","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"a","stage":"install","result":"unknown"}
+{"seq":14,"id":"e13","task":"__proto__","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"rev with space","stage":"launch","result":"unknown"}
+{"seq":16,"id":"e14","task":"__proto__","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"__proto__","stage":"smoke","result":"pass"}
+{"seq":17,"id":"e15","task":"__proto__","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"A","stage":"install","result":"fail"}

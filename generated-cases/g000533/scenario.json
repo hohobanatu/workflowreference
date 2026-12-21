@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "b.txt",
+      "stages": [
+        "tests",
+        "install"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "out.zip",
+      "stages": [
+        "signature"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "static",
+        "signature",
+        "install"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "b.txt",
+      "stages": [
+        "static"
+      ]
+    }
+  ]
+}

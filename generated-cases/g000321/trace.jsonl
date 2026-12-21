@@ -1,0 +1,5 @@
+{"seq":1,"id":"p1","task":"__proto__","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"launch","result":"pass"}
+{"seq":2,"id":"p2","task":"__proto__","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"install","result":"pass"}
+{"seq":3,"id":"p3","task":"__proto__","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"tests","result":"pass"}
+{"seq":4,"id":"p4","task":"__proto__","workspace":"w","type":"observe","artifact":"a.txt","revision":"a","stage":"install","result":"pass"}
+{"seq":5,"id":"passing-finish","task":"__proto__","workspace":"w","type":"finish","result":"completed"}

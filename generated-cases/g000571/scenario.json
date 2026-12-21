@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "dir with spaces/fișier final.txt",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "b.txt",
+      "stages": [
+        "install",
+        "export",
+        "smoke"
+      ]
+    }
+  ]
+}

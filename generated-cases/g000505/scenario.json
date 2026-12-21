@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "a.txt",
+      "stages": [
+        "smoke",
+        "install",
+        "static",
+        "tests"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "dir with spaces/fișier final.txt",
+      "stages": [
+        "launch"
+      ]
+    }
+  ]
+}

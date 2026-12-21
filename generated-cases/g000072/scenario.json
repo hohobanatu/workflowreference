@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "a.txt",
+      "stages": [
+        "smoke",
+        "static",
+        "launch"
+      ]
+    }
+  ]
+}

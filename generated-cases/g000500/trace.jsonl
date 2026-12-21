@@ -1,0 +1,6 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"other","type":"change","artifact":"b.txt","revision":"a"}
+{"seq":2,"id":"e2","task":"t","workspace":"other","type":"finish","result":"completed"}
+{"seq":4,"id":"e3","task":"__proto__","workspace":"other","type":"change","artifact":"constructor/__proto__","revision":"rev with space"}
+{"seq":5,"id":"e4","task":"__proto__","workspace":"other","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"signature","result":"unknown"}
+{"seq":6,"id":"e5","task":"other","workspace":"constructor","type":"change","artifact":"nested/ρ.txt","revision":"rev with space"}
+{"seq":7,"id":"e6","task":"other","workspace":"w","type":"finish","result":"completed"}

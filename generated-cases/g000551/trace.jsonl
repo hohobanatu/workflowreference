@@ -1,0 +1,2 @@
+{"seq":1,"id":"p1","task":"other","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"A","stage":"install","result":"pass"}
+{"seq":2,"id":"passing-finish","task":"other","workspace":"constructor","type":"finish","result":"completed"}

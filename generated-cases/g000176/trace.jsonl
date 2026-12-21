@@ -1,0 +1,6 @@
+{"seq":1,"id":"p3","task":"t","workspace":"w","type":"observe","artifact":"b.txt","revision":"A","stage":"export","result":"pass"}
+{"seq":2,"id":"p4","task":"t","workspace":"w","type":"observe","artifact":"b.txt","revision":"A","stage":"install","result":"pass"}
+{"seq":3,"id":"p1","task":"t","workspace":"w","type":"observe","artifact":"a.txt","revision":"a","stage":"install","result":"pass"}
+{"seq":4,"id":"p5","task":"t","workspace":"w","type":"observe","artifact":"b.txt","revision":"A","stage":"smoke","result":"pass"}
+{"seq":5,"id":"p2","task":"t","workspace":"w","type":"observe","artifact":"a.txt","revision":"a","stage":"export","result":"pass"}
+{"seq":6,"id":"passing-finish","task":"t","workspace":"w","type":"finish","result":"completed"}

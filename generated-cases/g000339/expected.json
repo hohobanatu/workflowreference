@@ -1,0 +1,29 @@
+{
+  "exitCode": 2,
+  "version": 1,
+  "verdict": "unknown",
+  "requirements": [
+    {
+      "id": "r0",
+      "verdict": "unknown",
+      "evidence": []
+    },
+    {
+      "id": "r1",
+      "verdict": "unknown",
+      "evidence": []
+    },
+    {
+      "id": "r2",
+      "verdict": "unknown",
+      "evidence": []
+    },
+    {
+      "id": "r3",
+      "verdict": "unknown",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ]
+}

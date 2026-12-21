@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "b.txt",
+      "stages": [
+        "export",
+        "smoke",
+        "signature"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "install"
+      ]
+    }
+  ]
+}

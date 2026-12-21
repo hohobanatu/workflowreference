@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "out.zip",
+      "stages": [
+        "tests",
+        "export",
+        "static"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "b.txt",
+      "stages": [
+        "install",
+        "static"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "out.zip",
+      "stages": [
+        "static",
+        "smoke"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "install",
+        "tests",
+        "static"
+      ]
+    }
+  ]
+}

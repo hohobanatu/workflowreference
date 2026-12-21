@@ -1,0 +1,4 @@
+{"seq":2,"id":"e1","task":"t","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"rev with space","stage":"static","result":"unknown"}
+{"seq":3,"id":"e2","task":"t","workspace":"constructor","type":"claim","artifact":"nested/ρ.txt","revision":"rev with space","stage":"smoke","result":"fail"}
+{"seq":4,"id":"e3","task":"other","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"unknown"}
+{"seq":5,"id":"e4","task":"__proto__","workspace":"w","type":"observe","artifact":"out.zip","revision":"rev with space","stage":"smoke","result":"fail"}

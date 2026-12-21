@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "a.txt",
+      "stages": [
+        "tests"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "launch"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "a.txt",
+      "stages": [
+        "export",
+        "tests"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "static"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"seq":1,"id":"c1","task":"t","workspace":"w","type":"claim","artifact":"out.zip","revision":"a","stage":"static","result":"pass"}
+{"seq":2,"id":"f1","task":"t","workspace":"w","type":"finish","result":"completed"}

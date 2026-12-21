@@ -1,0 +1,4 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"other","type":"claim","artifact":"b.txt","revision":"b","stage":"signature","result":"pass"}
+{"seq":2,"id":"e2","task":"t","workspace":"other","type":"change","artifact":"a.txt","revision":"b"}
+{"seq":3,"id":"e3","task":"__proto__","workspace":"other","type":"finish","result":"completed"}
+{"seq":4,"id":"e4","task":"__proto__","workspace":"other","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"rev with space","stage":"launch","result":"fail"}

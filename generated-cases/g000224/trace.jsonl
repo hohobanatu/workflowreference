@@ -1,0 +1,5 @@
+{"seq":1,"id":"e1","task":"t","workspace":"other","type":"observe","artifact":"a.txt","revision":"A","stage":"install","result":"unknown"}
+{"seq":2,"id":"e2","task":"t","workspace":"other","type":"observe","artifact":"b.txt","revision":"__proto__","stage":"static","result":"fail"}
+{"seq":3,"id":"e3","task":"other","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"b","stage":"static","result":"fail"}
+{"seq":4,"id":"e4","task":"t","workspace":"other","type":"change","artifact":"constructor/__proto__","revision":"A"}
+{"seq":5,"id":"e5","task":"other","workspace":"other","type":"observe","artifact":"a.txt","revision":"__proto__","stage":"smoke","result":"fail"}

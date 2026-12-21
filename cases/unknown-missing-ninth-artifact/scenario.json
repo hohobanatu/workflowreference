@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "task": "t",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "r1",
+      "artifact": "artifact-1.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "artifact-2.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "artifact-3.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r4",
+      "artifact": "artifact-4.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r5",
+      "artifact": "artifact-5.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r6",
+      "artifact": "artifact-6.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r7",
+      "artifact": "artifact-7.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r8",
+      "artifact": "artifact-8.zip",
+      "stages": [
+        "static"
+      ]
+    },
+    {
+      "id": "r9",
+      "artifact": "artifact-9.zip",
+      "stages": [
+        "static"
+      ]
+    }
+  ]
+}

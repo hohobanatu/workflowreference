@@ -1,0 +1,33 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"constructor","type":"change","artifact":"nested/ρ.txt","revision":"b"}
+{"seq":2,"id":"e2","task":"t","workspace":"constructor","type":"finish","result":"cancelled"}
+{"seq":3,"id":"e3","task":"t","workspace":"constructor","type":"claim","artifact":"out.zip","revision":"b","stage":"install","result":"pass"}
+{"seq":4,"id":"e4","task":"t","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"A","stage":"static","result":"fail"}
+{"seq":5,"id":"e5","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"smoke","result":"pass"}
+{"seq":6,"id":"e6","task":"t","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"a","stage":"export","result":"fail"}
+{"seq":7,"id":"e7","task":"t","workspace":"constructor","type":"claim","artifact":"out.zip","revision":"b","stage":"static","result":"unknown"}
+{"seq":8,"id":"e8","task":"t","workspace":"constructor","type":"claim","artifact":"constructor/__proto__","revision":"A","stage":"tests","result":"pass"}
+{"seq":9,"id":"e9","task":"t","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"rev with space","stage":"launch","result":"fail"}
+{"seq":10,"id":"e10","task":"other","workspace":"other","type":"observe","artifact":"a.txt","revision":"a","stage":"signature","result":"fail"}
+{"seq":11,"id":"e11","task":"__proto__","workspace":"constructor","type":"change","artifact":"constructor/__proto__","revision":"a"}
+{"seq":12,"id":"e12","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"rev with space","stage":"export","result":"fail"}
+{"seq":14,"id":"e13","task":"__proto__","workspace":"constructor","type":"finish","result":"cancelled"}
+{"seq":15,"id":"e14","task":"__proto__","workspace":"other","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"static","result":"pass"}
+{"seq":16,"id":"e15","task":"__proto__","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"tests","result":"fail"}
+{"seq":18,"id":"e16","task":"t","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"__proto__","stage":"smoke","result":"pass"}
+{"seq":19,"id":"e17","task":"t","workspace":"constructor","type":"claim","artifact":"out.zip","revision":"b","stage":"signature","result":"pass"}
+{"seq":21,"id":"e18","task":"t","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"export","result":"unknown"}
+{"seq":22,"id":"e19","task":"t","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"b","stage":"signature","result":"pass"}
+{"seq":24,"id":"e20","task":"t","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"a","stage":"static","result":"unknown"}
+{"seq":25,"id":"e21","task":"t","workspace":"constructor","type":"change","artifact":"out.zip","revision":"rev with space"}
+{"seq":26,"id":"e22","task":"t","workspace":"constructor","type":"claim","artifact":"a.txt","revision":"a","stage":"install","result":"unknown"}
+{"seq":27,"id":"e23","task":"t","workspace":"constructor","type":"claim","artifact":"constructor/__proto__","revision":"__proto__","stage":"export","result":"fail"}
+{"seq":28,"id":"e24","task":"t","workspace":"constructor","type":"change","artifact":"a.txt","revision":"A"}
+{"seq":29,"id":"e25","task":"t","workspace":"constructor","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"__proto__","stage":"tests","result":"pass"}
+{"seq":31,"id":"e26","task":"t","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"a","stage":"signature","result":"pass"}
+{"seq":32,"id":"e27","task":"t","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"launch","result":"pass"}
+{"seq":33,"id":"e28","task":"t","workspace":"constructor","type":"change","artifact":"nested/ρ.txt","revision":"b"}
+{"seq":34,"id":"e29","task":"__proto__","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"b","stage":"export","result":"fail"}
+{"seq":35,"id":"e30","task":"t","workspace":"constructor","type":"change","artifact":"constructor/__proto__","revision":"__proto__"}
+{"seq":36,"id":"e31","task":"t","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"install","result":"pass"}
+{"seq":37,"id":"e32","task":"t","workspace":"constructor","type":"change","artifact":"b.txt","revision":"A"}
+{"seq":38,"id":"e33","task":"other","workspace":"other","type":"change","artifact":"nested/ρ.txt","revision":"__proto__"}

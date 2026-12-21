@@ -1,0 +1,4 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"launch","result":"unknown"}
+{"seq":2,"id":"e2","task":"__proto__","workspace":"w","type":"finish","result":"blocked"}
+{"seq":3,"id":"e3","task":"other","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"signature","result":"pass"}
+{"seq":4,"id":"e4","task":"other","workspace":"other","type":"observe","artifact":"nested/ρ.txt","revision":"A","stage":"launch","result":"pass"}

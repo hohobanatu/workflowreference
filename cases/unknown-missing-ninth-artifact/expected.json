@@ -1,0 +1,68 @@
+{
+  "exitCode": 2,
+  "version": 1,
+  "verdict": "unknown",
+  "requirements": [
+    {
+      "id": "r1",
+      "verdict": "pass",
+      "evidence": [
+        "n1"
+      ]
+    },
+    {
+      "id": "r2",
+      "verdict": "pass",
+      "evidence": [
+        "n2"
+      ]
+    },
+    {
+      "id": "r3",
+      "verdict": "pass",
+      "evidence": [
+        "n3"
+      ]
+    },
+    {
+      "id": "r4",
+      "verdict": "pass",
+      "evidence": [
+        "n4"
+      ]
+    },
+    {
+      "id": "r5",
+      "verdict": "pass",
+      "evidence": [
+        "n5"
+      ]
+    },
+    {
+      "id": "r6",
+      "verdict": "pass",
+      "evidence": [
+        "n6"
+      ]
+    },
+    {
+      "id": "r7",
+      "verdict": "pass",
+      "evidence": [
+        "n7"
+      ]
+    },
+    {
+      "id": "r8",
+      "verdict": "pass",
+      "evidence": [
+        "n8"
+      ]
+    },
+    {
+      "id": "r9",
+      "verdict": "unknown",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "task": "__proto__",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "export",
+        "signature"
+      ]
+    }
+  ]
+}

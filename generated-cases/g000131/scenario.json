@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "w",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "out.zip",
+      "stages": [
+        "export",
+        "smoke"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "a.txt",
+      "stages": [
+        "signature"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "out.zip",
+      "stages": [
+        "tests",
+        "static",
+        "export"
+      ]
+    }
+  ]
+}

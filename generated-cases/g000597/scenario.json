@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "signature",
+        "tests",
+        "launch",
+        "export"
+      ]
+    }
+  ]
+}

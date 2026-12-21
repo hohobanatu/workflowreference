@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "__proto__",
+      "artifact": "dir with spaces/fișier final.txt",
+      "stages": [
+        "export"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"seq":2,"id":"e1","task":"other","workspace":"other","type":"finish","result":"completed"}
+{"seq":4,"id":"e2","task":"t","workspace":"constructor","type":"change","artifact":"constructor/__proto__","revision":"b"}
+{"seq":5,"id":"e3","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"rev with space","stage":"launch","result":"pass"}
+{"seq":6,"id":"e4","task":"t","workspace":"constructor","type":"finish","result":"cancelled"}
+{"seq":7,"id":"e5","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"a","stage":"smoke","result":"pass"}
+{"seq":8,"id":"e6","task":"t","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"tests","result":"fail"}
+{"seq":9,"id":"e7","task":"other","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"__proto__","stage":"static","result":"unknown"}
+{"seq":11,"id":"e8","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"A","stage":"static","result":"fail"}
+{"seq":12,"id":"e9","task":"__proto__","workspace":"other","type":"change","artifact":"nested/ρ.txt","revision":"A"}
+{"seq":13,"id":"e10","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"rev with space","stage":"signature","result":"pass"}
+{"seq":14,"id":"e11","task":"__proto__","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"__proto__","stage":"smoke","result":"pass"}
+{"seq":15,"id":"e12","task":"t","workspace":"constructor","type":"change","artifact":"nested/ρ.txt","revision":"b"}
+{"seq":16,"id":"e13","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"A","stage":"signature","result":"fail"}
+{"seq":17,"id":"e14","task":"t","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"b","stage":"launch","result":"pass"}
+{"seq":18,"id":"e15","task":"__proto__","workspace":"other","type":"observe","artifact":"a.txt","revision":"b","stage":"smoke","result":"unknown"}
+{"seq":19,"id":"e16","task":"t","workspace":"constructor","type":"observe","artifact":"nested/ρ.txt","revision":"__proto__","stage":"static","result":"fail"}

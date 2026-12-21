@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm run coverage
+      - run: npm run sbom
+      - run: npm audit
+      - run: npm run artifacts:check
+      - name: Verify deterministic generated corpus
+        run: |
+          rm -rf /tmp/workflow-referee-generated-ci
+          node dist/generator.js --seed 20260301 --count 600 --out /tmp/workflow-referee-generated-ci
+          diff -qr generated-cases /tmp/workflow-referee-generated-ci
+      - name: Detect unreproducible tracked changes
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workflow-referee-verification
+          path: |
+            coverage-summary.json
+            sbom.cyclonedx.json
+            verification.log
+          if-no-files-found: ignore
+
+  mutation:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run mutation:stryker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workflow-referee-stryker
+          path: stryker-results.json
+          if-no-files-found: ignore

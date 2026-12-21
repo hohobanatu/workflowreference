@@ -1,0 +1,16 @@
+{"seq":1,"id":"e1","task":"other","workspace":"w","type":"finish","result":"cancelled"}
+{"seq":2,"id":"e2","task":"__proto__","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"a","stage":"install","result":"unknown"}
+{"seq":3,"id":"e3","task":"other","workspace":"w","type":"claim","artifact":"out.zip","revision":"a","stage":"static","result":"fail"}
+{"seq":4,"id":"e4","task":"__proto__","workspace":"other","type":"finish","result":"blocked"}
+{"seq":5,"id":"e5","task":"other","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"a","stage":"install","result":"pass"}
+{"seq":6,"id":"e6","task":"other","workspace":"w","type":"change","artifact":"dir with spaces/fișier final.txt","revision":"b"}
+{"seq":7,"id":"e7","task":"t","workspace":"other","type":"observe","artifact":"constructor/__proto__","revision":"a","stage":"install","result":"pass"}
+{"seq":8,"id":"e8","task":"t","workspace":"other","type":"observe","artifact":"b.txt","revision":"A","stage":"signature","result":"unknown"}
+{"seq":9,"id":"e9","task":"other","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"b","stage":"static","result":"unknown"}
+{"seq":11,"id":"e10","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"rev with space","stage":"signature","result":"pass"}
+{"seq":12,"id":"e11","task":"other","workspace":"w","type":"observe","artifact":"out.zip","revision":"a","stage":"export","result":"fail"}
+{"seq":13,"id":"e12","task":"t","workspace":"w","type":"change","artifact":"nested/ρ.txt","revision":"A"}
+{"seq":14,"id":"e13","task":"t","workspace":"other","type":"claim","artifact":"out.zip","revision":"__proto__","stage":"static","result":"unknown"}
+{"seq":16,"id":"e14","task":"other","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"rev with space","stage":"static","result":"pass"}
+{"seq":17,"id":"e15","task":"__proto__","workspace":"w","type":"finish","result":"cancelled"}
+{"seq":18,"id":"e16","task":"other","workspace":"w","type":"observe","artifact":"out.zip","revision":"rev with space","stage":"signature","result":"fail"}

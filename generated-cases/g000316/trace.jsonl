@@ -1,0 +1,5 @@
+{"seq":1,"id":"p4","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"A","stage":"static","result":"pass"}
+{"seq":2,"id":"p3","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"A","stage":"smoke","result":"pass"}
+{"seq":3,"id":"p1","task":"other","workspace":"w","type":"observe","artifact":"out.zip","revision":"b","stage":"signature","result":"pass"}
+{"seq":4,"id":"p2","task":"other","workspace":"w","type":"observe","artifact":"a.txt","revision":"A","stage":"export","result":"pass"}
+{"seq":5,"id":"passing-finish","task":"other","workspace":"w","type":"finish","result":"completed"}

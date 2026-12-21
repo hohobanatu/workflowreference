@@ -1,0 +1,7 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"other","type":"observe","artifact":"b.txt","revision":"b","stage":"export","result":"pass"}
+{"seq":2,"id":"e2","task":"__proto__","workspace":"other","type":"finish","result":"blocked"}
+{"seq":3,"id":"e3","task":"__proto__","workspace":"other","type":"change","artifact":"a.txt","revision":"rev with space"}
+{"seq":4,"id":"e4","task":"__proto__","workspace":"other","type":"observe","artifact":"out.zip","revision":"rev with space","stage":"signature","result":"unknown"}
+{"seq":5,"id":"e5","task":"other","workspace":"constructor","type":"observe","artifact":"out.zip","revision":"b","stage":"smoke","result":"fail"}
+{"seq":6,"id":"e6","task":"t","workspace":"other","type":"observe","artifact":"out.zip","revision":"b","stage":"signature","result":"pass"}
+{"seq":7,"id":"e7","task":"__proto__","workspace":"other","type":"claim","artifact":"constructor/__proto__","revision":"A","stage":"smoke","result":"unknown"}

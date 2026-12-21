@@ -1,0 +1,2 @@
+{"seq":1,"id":"p1","task":"other","workspace":"other","type":"observe","artifact":"constructor/__proto__","revision":"a","stage":"export","result":"pass"}
+{"seq":2,"id":"passing-finish","task":"other","workspace":"other","type":"finish","result":"completed"}

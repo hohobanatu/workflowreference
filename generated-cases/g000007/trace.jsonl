@@ -1,0 +1,5 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"constructor","type":"change","artifact":"b.txt","revision":"a"}
+{"seq":2,"id":"e2","task":"__proto__","workspace":"constructor","type":"finish","result":"blocked"}
+{"seq":3,"id":"e3","task":"__proto__","workspace":"constructor","type":"claim","artifact":"constructor/__proto__","revision":"A","stage":"smoke","result":"fail"}
+{"seq":4,"id":"e4","task":"__proto__","workspace":"constructor","type":"observe","artifact":"b.txt","revision":"b","stage":"smoke","result":"pass"}
+{"seq":5,"id":"e5","task":"__proto__","workspace":"constructor","type":"change","artifact":"a.txt","revision":"b"}

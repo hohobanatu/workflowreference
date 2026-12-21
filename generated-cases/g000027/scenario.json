@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "constructor",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "install",
+        "launch",
+        "export",
+        "static"
+      ]
+    }
+  ]
+}

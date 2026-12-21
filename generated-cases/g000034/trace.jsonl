@@ -1,0 +1,2 @@
+{"seq":1,"id":"e1","task":"other","workspace":"other","type":"change","artifact":"nested/ρ.txt","revision":"rev with space"}
+{"seq":2,"id":"e2","task":"other","workspace":"other","type":"observe","artifact":"out.zip","revision":"A","stage":"launch","result":"unknown"}

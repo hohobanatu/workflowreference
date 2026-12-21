@@ -1,0 +1,2 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"constructor","type":"finish","result":"blocked"}
+{"seq":2,"id":"e2","task":"__proto__","workspace":"constructor","type":"observe","artifact":"a.txt","revision":"a","stage":"tests","result":"unknown"}

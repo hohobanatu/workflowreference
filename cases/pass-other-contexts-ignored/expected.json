@@ -1,0 +1,14 @@
+{
+  "exitCode": 0,
+  "version": 1,
+  "verdict": "pass",
+  "requirements": [
+    {
+      "id": "r",
+      "verdict": "pass",
+      "evidence": [
+        "o1"
+      ]
+    }
+  ]
+}

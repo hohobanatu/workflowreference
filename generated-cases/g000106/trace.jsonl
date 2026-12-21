@@ -1,0 +1,2 @@
+{"seq":1,"id":"p1","task":"other","workspace":"constructor","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"b","stage":"signature","result":"pass"}
+{"seq":2,"id":"passing-finish","task":"other","workspace":"constructor","type":"finish","result":"completed"}

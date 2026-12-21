@@ -1,0 +1,4 @@
+{"seq":1,"id":"e1","task":"__proto__","workspace":"constructor","type":"finish","result":"blocked"}
+{"seq":2,"id":"e2","task":"other","workspace":"w","type":"change","artifact":"nested/ρ.txt","revision":"a"}
+{"seq":3,"id":"e3","task":"other","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"static","result":"fail"}
+{"seq":4,"id":"e4","task":"other","workspace":"w","type":"observe","artifact":"out.zip","revision":"__proto__","stage":"tests","result":"pass"}

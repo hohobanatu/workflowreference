@@ -1,0 +1,16 @@
+{"seq":1,"id":"e1","task":"t","workspace":"w","type":"finish","result":"blocked"}
+{"seq":2,"id":"e2","task":"t","workspace":"w","type":"observe","artifact":"b.txt","revision":"A","stage":"tests","result":"fail"}
+{"seq":3,"id":"e3","task":"__proto__","workspace":"w","type":"claim","artifact":"b.txt","revision":"a","stage":"smoke","result":"pass"}
+{"seq":4,"id":"e4","task":"t","workspace":"w","type":"claim","artifact":"constructor/__proto__","revision":"A","stage":"smoke","result":"fail"}
+{"seq":5,"id":"e5","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"a","stage":"install","result":"fail"}
+{"seq":6,"id":"e6","task":"other","workspace":"constructor","type":"observe","artifact":"constructor/__proto__","revision":"rev with space","stage":"install","result":"fail"}
+{"seq":7,"id":"e7","task":"t","workspace":"w","type":"change","artifact":"constructor/__proto__","revision":"__proto__"}
+{"seq":8,"id":"e8","task":"t","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"rev with space","stage":"signature","result":"unknown"}
+{"seq":9,"id":"e9","task":"t","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"__proto__","stage":"smoke","result":"pass"}
+{"seq":10,"id":"e10","task":"t","workspace":"w","type":"observe","artifact":"constructor/__proto__","revision":"b","stage":"smoke","result":"unknown"}
+{"seq":12,"id":"e11","task":"t","workspace":"w","type":"change","artifact":"b.txt","revision":"a"}
+{"seq":13,"id":"e12","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"A","stage":"static","result":"fail"}
+{"seq":14,"id":"e13","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"rev with space","stage":"launch","result":"pass"}
+{"seq":15,"id":"e14","task":"t","workspace":"w","type":"observe","artifact":"out.zip","revision":"A","stage":"smoke","result":"pass"}
+{"seq":16,"id":"e15","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"__proto__","stage":"tests","result":"fail"}
+{"seq":17,"id":"e16","task":"t","workspace":"w","type":"observe","artifact":"dir with spaces/fișier final.txt","revision":"b","stage":"install","result":"fail"}

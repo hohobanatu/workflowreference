@@ -1,0 +1,4 @@
+{"seq":1,"id":"p2","task":"other","workspace":"w","type":"observe","artifact":"b.txt","revision":"A","stage":"launch","result":"pass"}
+{"seq":2,"id":"p1","task":"other","workspace":"w","type":"observe","artifact":"nested/ρ.txt","revision":"a","stage":"export","result":"pass"}
+{"seq":3,"id":"p3","task":"other","workspace":"w","type":"observe","artifact":"b.txt","revision":"A","stage":"install","result":"pass"}
+{"seq":4,"id":"passing-finish","task":"other","workspace":"w","type":"finish","result":"completed"}

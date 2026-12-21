@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "task": "other",
+  "workspace": "other",
+  "requirements": [
+    {
+      "id": "r0",
+      "artifact": "out.zip",
+      "stages": [
+        "smoke",
+        "export",
+        "install",
+        "signature"
+      ]
+    },
+    {
+      "id": "r1",
+      "artifact": "out.zip",
+      "stages": [
+        "smoke",
+        "static",
+        "install",
+        "tests"
+      ]
+    },
+    {
+      "id": "r2",
+      "artifact": "constructor/__proto__",
+      "stages": [
+        "export",
+        "smoke",
+        "static",
+        "launch"
+      ]
+    },
+    {
+      "id": "r3",
+      "artifact": "nested/ρ.txt",
+      "stages": [
+        "export",
+        "static",
+        "signature"
+      ]
+    }
+  ]
+}
